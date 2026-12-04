@@ -226,13 +226,6 @@
     .card-2p { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #ffffff; }
     .card-4p { background: linear-gradient(135deg, #3b82f6, #06b6d4); color: #ffffff; }
 
-    .step4-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
     .mini-balance-pill {
       background: linear-gradient(135deg, #0f172a, #1e293b);
       border: 1.5px solid var(--gold);
@@ -707,7 +700,7 @@
       text-align: left;
     }
 
-    /* কাস্টম ইন-অ্যাপ নোটিফিকেশন ও কনফার্মেশন (ব্রাউজার URL alert/confirm ছাড়া) */
+    /* কাস্টম ইন-অ্যাপ নোটিফিকেশন ও কনফার্মেশন */
     .custom-toast-banner {
       display: none;
       position: fixed;
@@ -902,7 +895,7 @@
   </div>
 
   <div class="mobile-stage">
-    <!-- ইউজার ব্যালেন্স + ডিপোজিট + উইথড্র + ছোট পাসওয়ার্ড বাটন স্ট্রিপ (সবসময় দৃশ্যমান) -->
+    <!-- ইউজার ব্যালেন্স + ডিপোজিট + উইথড্র + পাসওয়ার্ড + আউট স্ট্রিপ (শুধুমাত্র লগইনের পর এবং ২য় ধাপ থেকে দেখাবে) -->
     <div id="activeUserTopBar" class="user-session-strip">
       <div style="display:flex; align-items:center; gap:6px; min-width:0;">
         <img id="topBarAvatar" src="" class="avatar-circle" style="width:26px;height:26px;" alt="u" />
@@ -911,15 +904,15 @@
           <div id="topBarWallet" style="color:var(--gold-2); font-size:0.74rem;">ব্যালেন্স: 00</div>
         </div>
       </div>
-      <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
-        <button type="button" class="mini-action-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#070b14;" onclick="quickOpenWalletModal('deposit')">ডিপোজিট</button>
-        <button type="button" class="mini-action-btn" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="quickOpenWalletModal('withdraw')">উইথড্র</button>
-        <button type="button" class="mini-action-btn" style="background:#6d28d9; padding:4px 6px; font-size:0.62rem;" onclick="togglePasswordChangeBox()">পাসওয়ার্ড</button>
-        <button type="button" class="mini-action-btn" style="background:#b91c1c; padding:4px 6px; font-size:0.62rem;" onclick="logoutCurrentAccount()">আউট</button>
+      <div id="topBarWalletButtons" style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+        <button type="button" id="topBarDepositBtn" class="mini-action-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#070b14;" onclick="quickOpenWalletModal('deposit')">ডিপোজিট</button>
+        <button type="button" id="topBarWithdrawBtn" class="mini-action-btn" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="quickOpenWalletModal('withdraw')">উইথড্র</button>
+        <button type="button" id="topBarPassBtn" class="mini-action-btn" style="background:#6d28d9; padding:4px 6px; font-size:0.62rem;" onclick="togglePasswordChangeBox()">পাসওয়ার্ড</button>
+        <button type="button" id="topBarLogoutBtn" class="mini-action-btn" style="background:#b91c1c; padding:4px 6px; font-size:0.62rem;" onclick="logoutCurrentAccount()">আউট</button>
       </div>
     </div>
 
-    <!-- দ্রুত ডিপোজিট / উইথড্র পপআপ কার্ড (যেকোনো স্ক্রিন থেকে ব্যবহারযোগ্য) -->
+    <!-- দ্রুত ডিপোজিট / উইথড্র পপআপ কার্ড (শুধুমাত্র পেইড মোডে ব্যবহারযোগ্য) -->
     <div id="quickWalletModalCard" class="step1-form-card" style="display:none; border-color:var(--gold-2);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <strong id="quickWalletTitle" style="color:var(--gold-2); font-size:0.9rem;">ওয়ালেট</strong>
@@ -950,8 +943,8 @@
           <option value="bkash">বিকাশ (bKash)</option>
           <option value="nagad">নগদ (Nagad)</option>
         </select>
-        <label>টাকার পরিমাণ</label>
-        <input type="number" id="quickSellAmount" value="500" min="100" />
+        <label>টাকার পরিমাণ (সর্বনিম্ন ৫০০ টাকা)</label>
+        <input type="number" id="quickSellAmount" value="500" min="500" />
         <label>আপনার বিকাশ / নগদ নাম্বার</label>
         <input type="tel" id="quickSellAccount" placeholder="01XXXXXXXXX" />
         <button type="button" class="btn btn-green w-100" onclick="submitQuickWithdraw()">উইথড্র সাবমিট করুন</button>
@@ -1138,7 +1131,7 @@
       </div>
     </div>
 
-    <!-- ৪র্থ ইন্টারফেস: ব্যালেন্স + ২৫/৫০/১০০/২০০/৫০০ ব্যানার + ডিপোজিট ও উইথড্র + মাস্টার ডট -->
+    <!-- ৪র্থ ইন্টারফেস: ব্যালেন্স + ২৫/৫০/১০০/২০০/৫০০ ব্যানার + ডিপোজিট ও উইথড্র (শুধুমাত্র পেইড মোডে) -->
     <div id="step4LobbyScreen" class="step-screen">
       <div class="step-nav-bar">
         <button type="button" class="back-pill-btn" onclick="goBackStep(3)">← ব্যাক</button>
@@ -1151,7 +1144,7 @@
         </div>
         <div id="freeTrialBannerContent" style="display:none;">
           <div class="free-1000-btn" onclick="enterFreeTrialMatch()">
-            ১০০০ কয়েন — ফ্রি ট্রায়াল শুরু করুন
+            ১০০০ ফ্রি কয়েন — ফ্রি ট্রায়াল শুরু করুন
           </div>
         </div>
       </div>
@@ -1181,15 +1174,15 @@
         <button type="button" class="btn btn-gold w-100" onclick="submitBuyRequest()">ডিপোজিট সাবমিট করুন</button>
       </div>
 
-      <!-- উইথড্র ফর্ম -->
+      <!-- উইথড্র ফর্ম (সর্বনিম্ন ৫০০ টাকা) -->
       <div id="step4WithdrawPanel" class="pay-panel-box" style="display:none;">
         <label style="margin-top:0;">ক্যাশ আউট মাধ্যম</label>
         <select id="sellMethodSelect">
           <option value="bkash">বিকাশ (bKash)</option>
           <option value="nagad">নগদ (Nagad)</option>
         </select>
-        <label>টাকার পরিমাণ</label>
-        <input type="number" id="sellAmountInput" value="500" min="100" />
+        <label>টাকার পরিমাণ (সর্বনিম্ন ৫০০ টাকা)</label>
+        <input type="number" id="sellAmountInput" value="500" min="500" />
         <label>আপনার বিকাশ / নগদ নাম্বার</label>
         <input type="tel" id="sellAccountNumber" placeholder="01XXXXXXXXX" />
         <button type="button" class="btn btn-green w-100" onclick="submitSellRequest()">উইথড্র সাবমিট করুন</button>
@@ -1385,8 +1378,9 @@
 
   <script>
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const MIN_WITHDRAW_AMOUNT = 500;
 
-    // কাস্টম ইন-অ্যাপ নোটিফিকেশন ও ডায়ালগ (ওয়েবসাইটের URL দেখায় না)
+    // কাস্টম ইন-অ্যাপ নোটিফিকেশন ও ডায়ালগ
     let toastTimeoutId = null;
     function showCustomNotice(message, durationMs = 2800) {
       const el = document.getElementById("customToastBanner");
@@ -1477,7 +1471,7 @@
       try { await fbPut(path, data); } catch (_) {}
     }
 
-    // ৩. ২০০ খেলোয়াড় পুল (নাম ও ছবি এডিট করার সুবিধা, কোনো "রোবট" বা পরিচয় প্রকাশ ছাড়া)
+    // ৩. ২০০ খেলোয়াড় পুল
     const REAL_FIRST_NAMES = [
       "নুসরাত", "সুমাইয়া", "তাসনিম", "মেহজাবিন", "মাহিয়া", "ফাতেমা", "তাবাসসুম", "মীম",
       "জান্নাত", "শ্রাবণী", "পূর্ণিমা", "অন্তরা", "সাদিয়া", "রাইসা", "তানহা", "ইশরাত",
@@ -1793,6 +1787,7 @@
           }
         }
       } catch (_) {}
+      state.isLoggedIn = false;
       goToStep(1);
     }
 
@@ -1824,23 +1819,37 @@
     }
 
     function updateBalanceUI() {
-      const fullLabel = state.gameMode === "free"
-        ? `ফ্রি কয়েন: ${Math.floor(state.freeCoins)}`
+      const isFree = state.gameMode === "free";
+      const fullLabel = isFree
+        ? `ফ্রি ব্যালেন্স: ${Math.floor(state.freeCoins)}`
         : (Number(state.userCoins || 0) === 0 ? "ব্যালেন্স: 00" : `ব্যালেন্স: ৳ ${Number(state.userCoins || 0).toFixed(2).replace(/\.00$/, "")}`);
+
       ["step2BalancePill", "step3BalancePill", "step4BalancePill"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = fullLabel;
       });
+
       const topBar = document.getElementById("activeUserTopBar");
       if (topBar) {
-        if (state.isLoggedIn && state.accountNo) {
+        // লগইন না করলে (step 1 বা isLoggedIn false) উপরে কিছুই দেখাবে না
+        if (state.isLoggedIn && state.accountNo && state.currentStep >= 2) {
           topBar.classList.add("show");
           const topName = document.getElementById("topBarName");
           const topWallet = document.getElementById("topBarWallet");
           const topAvatar = document.getElementById("topBarAvatar");
+          const depBtn = document.getElementById("topBarDepositBtn");
+          const witBtn = document.getElementById("topBarWithdrawBtn");
+
           if (topName) topName.textContent = state.userName;
           if (topWallet) topWallet.textContent = `ব্যালেন্স: ${formatWalletLabel()}`;
           if (topAvatar) topAvatar.src = state.userAvatar || makeHumanAvatarDataUri(state.userName, "#f59e0b", "😎");
+
+          // ফ্রি ট্রায়াল মোডে উপরে ডিপোজিট ও উইথড্র বাটন থাকবে না
+          if (depBtn) depBtn.style.display = isFree ? "none" : "inline-block";
+          if (witBtn) witBtn.style.display = isFree ? "none" : "inline-block";
+          if (isFree) {
+            document.getElementById("quickWalletModalCard").style.display = "none";
+          }
         } else {
           topBar.classList.remove("show");
           document.getElementById("userPasswordChangeCard").style.display = "none";
@@ -1856,6 +1865,7 @@
       state.userPassword = acc.password;
       state.userAvatar = acc.avatar;
       state.userCoins = Number(acc.coins || 0);
+      state.gameMode = "paid";
       state.isLoggedIn = true;
       updateBalanceUI();
     }
@@ -1870,10 +1880,14 @@
       }
     }
 
-    // টপ বার থেকে ডিপোজিট / উইথড্র পপআপ
+    // টপ বার থেকে ডিপোজিট / উইথড্র পপআপ (শুধুমাত্র পেইড মোডে)
     function quickOpenWalletModal(mode) {
       if (!state.isLoggedIn) {
         showCustomAlert("আগে লগইন করুন।");
+        return;
+      }
+      if (state.gameMode === "free") {
+        showCustomAlert("ফ্রি ট্রায়াল মোডে ডিপোজিট বা উইথড্র করা যায় না।");
         return;
       }
       const card = document.getElementById("quickWalletModalCard");
@@ -1887,9 +1901,13 @@
         witBox.style.display = "none";
         updateQuickDepositNumber();
       } else {
-        titleEl.textContent = "💸 উইথড্র করুন";
+        titleEl.textContent = "💸 উইথড্র করুন (সর্বনিম্ন ৫০০ টাকা)";
         depBox.style.display = "none";
         witBox.style.display = "block";
+        const amtInp = document.getElementById("quickSellAmount");
+        if (amtInp && parseFloat(amtInp.value) < MIN_WITHDRAW_AMOUNT) {
+          amtInp.value = MIN_WITHDRAW_AMOUNT;
+        }
       }
     }
 
@@ -1912,6 +1930,7 @@
     }
 
     function submitQuickDeposit() {
+      if (state.gameMode === "free") { showCustomAlert("ফ্রি ট্রায়াল মোডে ডিপোজিট অনুমোদিত নয়।"); return; }
       const method = document.getElementById("quickBuyMethod").value;
       const amount = parseFloat(document.getElementById("quickBuyAmount").value);
       const senderPhone = document.getElementById("quickBuySenderPhone").value.trim();
@@ -1943,11 +1962,18 @@
     }
 
     function submitQuickWithdraw() {
+      if (state.gameMode === "free") { showCustomAlert("ফ্রি ট্রায়াল মোডে উইথড্র করা যায় না।"); return; }
       const method = document.getElementById("quickSellMethod").value;
       const amount = parseFloat(document.getElementById("quickSellAmount").value);
       const accountNo = document.getElementById("quickSellAccount").value.trim();
-      if (isNaN(amount) || amount <= 0) { showCustomAlert("সঠিক পরিমাণ দিন।"); return; }
-      if (state.userCoins < amount) { showCustomAlert("আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!"); return; }
+      if (isNaN(amount) || amount < MIN_WITHDRAW_AMOUNT) {
+        showCustomAlert(`উইথড্র করার জন্য সর্বনিম্ন ${MIN_WITHDRAW_AMOUNT} টাকা হতে হবে!`);
+        return;
+      }
+      if (state.userCoins < MIN_WITHDRAW_AMOUNT || state.userCoins < amount) {
+        showCustomAlert(`উইথড্র করতে হলে অ্যাকাউন্টে কমপক্ষে ${MIN_WITHDRAW_AMOUNT} টাকা এবং পর্যাপ্ত ব্যালেন্স থাকতে হবে!`);
+        return;
+      }
       if (!accountNo || accountNo.length < 11) { showCustomAlert("সঠিক বিকাশ বা নগদ নাম্বার দিন।"); return; }
       state.userCoins = BackgroundCalculator.sub(state.userCoins, amount);
       syncActiveAccountCoinsToRecord();
@@ -2022,6 +2048,9 @@
 
     function goBackStep(targetStep) {
       if (state.roomStatus === "playing" || state.roomStatus === "searching" || state.isAnimating) return;
+      if (targetStep === 2) {
+        state.gameMode = "paid";
+      }
       goToStep(targetStep);
     }
 
@@ -2099,6 +2128,7 @@
     function logoutCurrentAccount() {
       state.isLoggedIn = false;
       state.accountNo = "";
+      state.gameMode = "paid";
       persistAllStateLocally();
       document.getElementById("loginPhoneInput").value = "";
       document.getElementById("loginPasswordInput").value = "";
@@ -2107,6 +2137,11 @@
     }
 
     function chooseStep2Mode(mode) {
+      if (!state.isLoggedIn) {
+        showCustomAlert("আগে লগইন করুন।");
+        goToStep(1);
+        return;
+      }
       state.gameMode = mode;
       if (mode === "free") state.freeCoins = 1000;
       goToStep(3);
@@ -2123,6 +2158,7 @@
       const isFree = state.gameMode === "free";
       document.getElementById("paidStakeBannerContent").style.display = isFree ? "none" : "block";
       document.getElementById("freeTrialBannerContent").style.display = isFree ? "block" : "none";
+      // ফ্রি ট্রায়াল বক্সে কোনো ডিপোজিট বা উইথড্র বাটন থাকবে না
       document.getElementById("step4WalletActionRow").style.display = isFree ? "none" : "grid";
       document.getElementById("step4DepositPanel").style.display = "none";
       document.getElementById("step4WithdrawPanel").style.display = "none";
@@ -2145,6 +2181,7 @@
     }
 
     function toggleStep4PayPanel(panelType) {
+      if (state.gameMode === "free") return;
       const dep = document.getElementById("step4DepositPanel");
       const wit = document.getElementById("step4WithdrawPanel");
       if (panelType === "deposit") {
@@ -2154,6 +2191,10 @@
       } else {
         wit.style.display = wit.style.display === "none" ? "block" : "none";
         dep.style.display = "none";
+        const amtInp = document.getElementById("sellAmountInput");
+        if (amtInp && parseFloat(amtInp.value) < MIN_WITHDRAW_AMOUNT) {
+          amtInp.value = MIN_WITHDRAW_AMOUNT;
+        }
       }
     }
 
@@ -2193,6 +2234,7 @@
 
     // ৭. ডিপোজিট ও উইথড্র রিকোয়েস্ট
     function submitBuyRequest() {
+      if (state.gameMode === "free") { showCustomAlert("ফ্রি ট্রায়াল মোডে ডিপোজিট করা যায় না।"); return; }
       const method = document.getElementById("buyMethodSelect").value;
       const amount = parseFloat(document.getElementById("buyAmountInput").value);
       const senderPhone = document.getElementById("buySenderPhoneInput").value.trim();
@@ -2224,11 +2266,18 @@
     }
 
     function submitSellRequest() {
+      if (state.gameMode === "free") { showCustomAlert("ফ্রি ট্রায়াল মোডে উইথড্র করা যায় না।"); return; }
       const method = document.getElementById("sellMethodSelect").value;
       const amount = parseFloat(document.getElementById("sellAmountInput").value);
       const accountNo = document.getElementById("sellAccountNumber").value.trim();
-      if (isNaN(amount) || amount <= 0) { showCustomAlert("সঠিক পরিমাণ দিন।"); return; }
-      if (state.userCoins < amount) { showCustomAlert("আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!"); return; }
+      if (isNaN(amount) || amount < MIN_WITHDRAW_AMOUNT) {
+        showCustomAlert(`উইথড্র করার জন্য সর্বনিম্ন ${MIN_WITHDRAW_AMOUNT} টাকা হতে হবে!`);
+        return;
+      }
+      if (state.userCoins < MIN_WITHDRAW_AMOUNT || state.userCoins < amount) {
+        showCustomAlert(`উইথড্র করতে হলে অ্যাকাউন্টে কমপক্ষে ${MIN_WITHDRAW_AMOUNT} টাকা এবং পর্যাপ্ত ব্যালেন্স থাকতে হবে!`);
+        return;
+      }
       if (!accountNo || accountNo.length < 11) { showCustomAlert("সঠিক বিকাশ বা নগদ নাম্বার দিন।"); return; }
       state.userCoins = BackgroundCalculator.sub(state.userCoins, amount);
       syncActiveAccountCoinsToRecord();
@@ -2708,7 +2757,7 @@
           const homeDone = state.tokens[p.color].filter((x) => x === 56).length;
           const walletVal = p.isBot
             ? `৳ ${Number(p.botRef?.walletBalance || 0)}`
-            : (state.gameMode === "free" ? `${Math.floor(state.freeCoins)} কয়েন` : `৳ ${Number(state.userCoins || 0)}`);
+            : (state.gameMode === "free" ? `ফ্রি ${Math.floor(state.freeCoins)}` : `৳ ${Number(state.userCoins || 0)}`);
           return `
             <div class="hud-player ${isTurn ? "active-turn" : ""}">
               <div class="hud-left">
@@ -2955,7 +3004,6 @@
       }
     }
 
-    // ফোন নাম্বার দিয়ে নির্দিষ্ট অ্যাকাউন্টে কয়েন যোগ বা বিয়োগ ও নোটিফিকেশন
     async function adminAdjustCoinsByPhone(sign) {
       const phone = (document.getElementById("adminTargetPhoneInput")?.value || "").trim();
       const amt = parseFloat(document.getElementById("adminAdjustAmount").value);
