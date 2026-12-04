@@ -80,17 +80,28 @@
       display: none;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      background: rgba(16, 25, 44, 0.92);
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(16, 25, 44, 0.95);
       border: 1px solid rgba(251, 191, 36, 0.45);
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 7px 9px;
       margin-bottom: 10px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
     .user-session-strip.show {
       display: flex;
+    }
+    .mini-action-btn {
+      padding: 4px 7px;
+      font-size: 0.66rem;
+      border-radius: 7px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      line-height: 1.2;
     }
     .auth-dual-boxes {
       display: grid;
@@ -273,7 +284,7 @@
     }
     .wallet-bar-btns {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 10px;
     }
@@ -546,7 +557,6 @@
       to { transform: scale(1.22); }
     }
 
-    /* অটো-মুভিং ছক্কা বার ও ৩ সেকেন্ড রোলিং */
     .active-dice-stage {
       width: 100%;
       margin-top: 10px;
@@ -697,7 +707,63 @@
       text-align: left;
     }
 
-    /* মাস্টার ও ক্যাশিয়ার প্যানেল */
+    /* কাস্টম ইন-অ্যাপ নোটিফিকেশন ও কনফার্মেশন (ব্রাউজার URL alert/confirm ছাড়া) */
+    .custom-toast-banner {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 440px;
+      width: calc(100% - 24px);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1.5px solid var(--gold-2);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      z-index: 400;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .custom-toast-banner.show { display: block; }
+
+    .custom-dialog-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.86);
+      z-index: 350;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .custom-dialog-backdrop.show { display: flex; }
+    .custom-dialog-card {
+      background: var(--panel);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+    }
+    .custom-dialog-msg {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #f8fafc;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .custom-dialog-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* মাস্টার প্যানেল */
     .master-modal {
       display: none;
       position: fixed;
@@ -729,18 +795,23 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+    .serial-badge {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      color: var(--gold-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      margin-right: 6px;
+    }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
     @media (max-width: 760px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
     .list-scroll {
       max-height: 280px;
@@ -795,7 +866,7 @@
     .serial-action-row { display: flex; gap: 5px; flex-wrap: wrap; }
     .robot-edit-row {
       display: grid;
-      grid-template-columns: 44px 1fr 1fr 1fr auto;
+      grid-template-columns: 44px 1fr 1fr auto;
       gap: 6px;
       align-items: center;
       background: var(--panel-2);
@@ -805,15 +876,6 @@
     }
     @media (max-width: 640px) {
       .robot-edit-row { grid-template-columns: 40px 1fr; }
-    }
-    .cashier-card-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
     }
     .secret-pass-tag {
       font-size: 0.72rem;
@@ -828,23 +890,75 @@
   </style>
 </head>
 <body>
+  <!-- কাস্টম নোটিফিকেশন টোস্ট -->
+  <div id="customToastBanner" class="custom-toast-banner"></div>
+
+  <!-- কাস্টম অ্যালার্ট / কনফার্ম ডায়ালগ -->
+  <div id="customDialogBackdrop" class="custom-dialog-backdrop">
+    <div class="custom-dialog-card">
+      <div id="customDialogMsg" class="custom-dialog-msg"></div>
+      <div id="customDialogBtns" class="custom-dialog-btns"></div>
+    </div>
+  </div>
+
   <div class="mobile-stage">
-    <!-- ইউজার ব্যালেন্স ও প্রোফাইল স্ট্রিপ -->
+    <!-- ইউজার ব্যালেন্স + ডিপোজিট + উইথড্র + ছোট পাসওয়ার্ড বাটন স্ট্রিপ (সবসময় দৃশ্যমান) -->
     <div id="activeUserTopBar" class="user-session-strip">
-      <div style="display:flex; align-items:center; gap:7px; min-width:0;">
-        <img id="topBarAvatar" src="" class="avatar-circle" style="width:28px;height:28px;" alt="u" />
+      <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+        <img id="topBarAvatar" src="" class="avatar-circle" style="width:26px;height:26px;" alt="u" />
         <div style="min-width:0;">
-          <div id="topBarName" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">সদস্য</div>
+          <div id="topBarName" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:0.72rem;">সদস্য</div>
           <div id="topBarWallet" style="color:var(--gold-2); font-size:0.74rem;">ব্যালেন্স: 00</div>
         </div>
       </div>
-      <div style="display:flex; gap:5px; flex-shrink:0;">
-        <button type="button" class="btn btn-purple" style="padding:5px 8px; font-size:0.7rem;" onclick="togglePasswordChangeBox()">পাসওয়ার্ড পরিবর্তন করুন</button>
-        <button type="button" class="btn btn-red" style="padding:5px 8px; font-size:0.7rem;" onclick="logoutCurrentAccount()">লগ আউট</button>
+      <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="mini-action-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#070b14;" onclick="quickOpenWalletModal('deposit')">ডিপোজিট</button>
+        <button type="button" class="mini-action-btn" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="quickOpenWalletModal('withdraw')">উইথড্র</button>
+        <button type="button" class="mini-action-btn" style="background:#6d28d9; padding:4px 6px; font-size:0.62rem;" onclick="togglePasswordChangeBox()">পাসওয়ার্ড</button>
+        <button type="button" class="mini-action-btn" style="background:#b91c1c; padding:4px 6px; font-size:0.62rem;" onclick="logoutCurrentAccount()">আউট</button>
       </div>
     </div>
 
-    <!-- পাসওয়ার্ড পরিবর্তন বক্স (ইউজার চাইলে পাসওয়ার্ড পরিবর্তন করতে পারবে) -->
+    <!-- দ্রুত ডিপোজিট / উইথড্র পপআপ কার্ড (যেকোনো স্ক্রিন থেকে ব্যবহারযোগ্য) -->
+    <div id="quickWalletModalCard" class="step1-form-card" style="display:none; border-color:var(--gold-2);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong id="quickWalletTitle" style="color:var(--gold-2); font-size:0.9rem;">ওয়ালেট</strong>
+        <button type="button" class="btn btn-dark" style="padding:3px 8px; font-size:0.72rem;" onclick="closeQuickWalletModal()">✕</button>
+      </div>
+      <div id="quickDepositFields">
+        <label style="margin-top:4px;">মাধ্যম নির্বাচন করুন (সেন্ড মানি)</label>
+        <select id="quickBuyMethod" onchange="updateQuickDepositNumber()">
+          <option value="bkash">বিকাশ (bKash)</option>
+          <option value="nagad">নগদ (Nagad)</option>
+        </select>
+        <label>পেমেন্ট নাম্বার</label>
+        <div class="copy-row">
+          <input type="text" id="quickMerchantDisplay" readonly />
+          <button type="button" class="btn btn-blue" onclick="copyQuickMerchant()">কপি</button>
+        </div>
+        <label>টাকার পরিমাণ</label>
+        <input type="number" id="quickBuyAmount" value="100" min="25" />
+        <label>কোন নাম্বার থেকে টাকা পাঠিয়েছেন</label>
+        <input type="tel" id="quickBuySenderPhone" placeholder="01XXXXXXXXX" />
+        <label>ট্র্যানজেকশন আইডি (TrxID)</label>
+        <input type="text" id="quickBuyTrxId" placeholder="TrxID লিখুন" />
+        <button type="button" class="btn btn-gold w-100" onclick="submitQuickDeposit()">ডিপোজিট সাবমিট করুন</button>
+      </div>
+      <div id="quickWithdrawFields" style="display:none;">
+        <label style="margin-top:4px;">ক্যাশ আউট মাধ্যম</label>
+        <select id="quickSellMethod">
+          <option value="bkash">বিকাশ (bKash)</option>
+          <option value="nagad">নগদ (Nagad)</option>
+        </select>
+        <label>টাকার পরিমাণ</label>
+        <input type="number" id="quickSellAmount" value="500" min="100" />
+        <label>আপনার বিকাশ / নগদ নাম্বার</label>
+        <input type="tel" id="quickSellAccount" placeholder="01XXXXXXXXX" />
+        <button type="button" class="btn btn-green w-100" onclick="submitQuickWithdraw()">উইথড্র সাবমিট করুন</button>
+      </div>
+    </div>
+
+    <!-- পাসওয়ার্ড পরিবর্তন বক্স -->
     <div id="userPasswordChangeCard" class="step1-form-card" style="display:none;">
       <div style="font-size:0.86rem; font-weight:900; color:var(--gold-2); margin-bottom:4px;">🔑 পাসওয়ার্ড পরিবর্তন করুন</div>
       <label style="margin-top:4px;">পুরনো পাসওয়ার্ড</label>
@@ -1024,7 +1138,7 @@
       </div>
     </div>
 
-    <!-- ৪র্থ ইন্টারফেস: ব্যালেন্স + ২৫/৫০/১০০/২০০/৫০০ ব্যানার + ডিপোজিট, উইথড্র ও ক্যাশিয়ার বোর্ড + মাস্টার ডট -->
+    <!-- ৪র্থ ইন্টারফেস: ব্যালেন্স + ২৫/৫০/১০০/২০০/৫০০ ব্যানার + ডিপোজিট ও উইথড্র + মাস্টার ডট -->
     <div id="step4LobbyScreen" class="step-screen">
       <div class="step-nav-bar">
         <button type="button" class="back-pill-btn" onclick="goBackStep(3)">← ব্যাক</button>
@@ -1044,18 +1158,16 @@
       <div class="wallet-bar-btns" id="step4WalletActionRow">
         <button type="button" class="btn btn-gold" onclick="toggleStep4PayPanel('deposit')">ডিপোজিট করুন</button>
         <button type="button" class="btn btn-green" onclick="toggleStep4PayPanel('withdraw')">উইথড্র করুন</button>
-        <button type="button" class="btn btn-blue" onclick="openCashierBoardModal()">ক্যাশিয়ার বোর্ড</button>
       </div>
 
-      <!-- ডিপোজিট ফর্ম (অ্যাসাইনকৃত ক্যাশিয়ারের বিকাশ ও নগদ সেন্ড মানি) -->
+      <!-- ডিপোজিট ফর্ম -->
       <div id="step4DepositPanel" class="pay-panel-box" style="display:none;">
-        <div id="assignedCashierBadge" style="font-size:0.76rem; color:var(--gold-2); font-weight:800; margin-bottom:6px;"></div>
         <label style="margin-top:0;">মাধ্যম নির্বাচন করুন (সেন্ড মানি)</label>
         <select id="buyMethodSelect" onchange="updateDepositMerchantNumber()">
           <option value="bkash">বিকাশ (bKash)</option>
           <option value="nagad">নগদ (Nagad)</option>
         </select>
-        <label>ক্যাশিয়ার নাম্বার (সেন্ড মানি করুন)</label>
+        <label>পেমেন্ট নাম্বার (সেন্ড মানি করুন)</label>
         <div class="copy-row">
           <input type="text" id="merchantNumberDisplay" readonly />
           <button type="button" class="btn btn-blue" onclick="copyMerchantNumber()">কপি</button>
@@ -1100,7 +1212,7 @@
           <button type="button" class="btn btn-gold" style="margin-top:10px;" onclick="resetBoardToLobby()">নতুন ম্যাচ খেলুন</button>
         </div>
 
-        <!-- অটোমেটিকলি যার পালা তার সামনে/পাশে সরে যাওয়া ছক্কা বক্স (আলাদা বাটন নেই, ছক্কায় টাচ করলে ঘুরবে) -->
+        <!-- অটোমেটিকলি যার পালা তার সামনে/পাশে সরে যাওয়া ছক্কা বক্স -->
         <div class="active-dice-stage align-left" id="activeDiceStage">
           <div style="min-width:0;">
             <div style="font-size:0.7rem; color:var(--muted);" id="dicePlayerLabel">বর্তমান চাল</div>
@@ -1129,58 +1241,7 @@
     </div>
   </div>
 
-  <!-- ক্যাশিয়ার বোর্ড মোডাল (শুধু বিকাশ/নগদ নাম্বার পরিবর্তন + ক্যাশিয়ার-টু-ক্যাশিয়ার ট্রান্সফার + অ্যাসাইনকৃত ডিপোজিট/উইথড্র অ্যাপ্রুভ-রিজেক্ট) -->
-  <div class="master-modal" id="cashierBoardModal">
-    <div class="master-container">
-      <div class="step-nav-bar">
-        <strong style="color:#38bdf8; font-size:1.05rem;">💼 ক্যাশিয়ার বোর্ড</strong>
-        <button type="button" class="btn btn-red" style="padding:6px 12px;" onclick="closeCashierBoardModal()">বন্ধ করুন ✕</button>
-      </div>
-      <div class="card">
-        <h2>ক্যাশিয়ার অ্যাকাউন্ট নির্বাচন করুন</h2>
-        <select id="activeCashierSelector" onchange="switchActiveCashier()"></select>
-        <div id="cashierProfileSummary" style="margin-top:10px; font-size:0.82rem; line-height:1.5;"></div>
-      </div>
-
-      <div class="grid-2">
-        <!-- অনুমোদিত কাজ ১: বিকাশ ও নগদ নাম্বার চেঞ্জ -->
-        <div class="card">
-          <h2>📱 বিকাশ ও নগদ নাম্বার চেঞ্জ করুন</h2>
-          <label>বিকাশ নাম্বার</label>
-          <input type="text" id="cashierBkashEditInput" />
-          <label>নগদ নাম্বার</label>
-          <input type="text" id="cashierNagadEditInput" />
-          <button type="button" class="btn btn-green w-100" onclick="saveCashierOwnNumbers()">নাম্বার সেভ করুন</button>
-        </div>
-
-        <!-- অনুমোদিত কাজ ২: ক্যাশিয়ার টু ক্যাশিয়ার টাকা পাঠানোর অপশন (হাতে অংক লিখে নয়, ডিপোজিট/অ্যাপ্রুভ/রিকোয়েস্ট ভিত্তিক) -->
-        <div class="card">
-          <h2>🔄 ক্যাশিয়ার টু ক্যাশিয়ার টাকা পাঠান</h2>
-          <label>প্রাপক ক্যাশিয়ার নির্বাচন করুন</label>
-          <select id="cashierTransferTargetSelect"></select>
-          <label>নির্দিষ্ট ডিপোজিট বা অ্যাপ্রুভ ফান্ড রিকোয়েস্ট নির্বাচন করুন (হাতে অংক লেখা লক)</label>
-          <select id="cashierTransferFundSourceSelect"></select>
-          <button type="button" class="btn btn-blue w-100" onclick="sendCashierToCashierTransfer()">ক্যাশিয়ারকে পাঠান (অ্যাপ্রুভের অপেক্ষায়)</button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <!-- ক্যাশিয়ার টু ক্যাশিয়ার ইনকামিং অ্যাপ্রুভাল -->
-        <div class="card">
-          <h2>📩 ক্যাশিয়ার টু ক্যাশিয়ার রিসিভ / অ্যাপ্রুভ</h2>
-          <div class="list-scroll" id="cashierIncomingTransfersList"></div>
-        </div>
-
-        <!-- এই ক্যাশিয়ারের নামে বণ্টনকৃত ডিপোজিট ও উইথড্র রিকোয়েস্ট -->
-        <div class="card">
-          <h2>💳 ডিপোজিট ও উইথড্র যাচাই (অ্যাপ্রুভ / বাতিল)</h2>
-          <div class="list-scroll" id="cashierAssignedRequestsList"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- মাস্টার অ্যাডমিন প্যানেল -->
+  <!-- মাস্টার অ্যাডমিন প্যানেল (১ থেকে ৮ পর্যন্ত সিরিয়াল) -->
   <div class="master-modal" id="masterPanelModal">
     <div class="master-container">
       <div class="step-nav-bar">
@@ -1188,9 +1249,10 @@
         <button type="button" class="btn btn-red" style="padding:6px 12px;" onclick="closeMasterPanel()">বন্ধ করুন ✕</button>
       </div>
 
+      <!-- সিরিয়াল ১ ও ২ -->
       <div class="grid-2">
         <div class="card">
-          <h2>🔐 মাস্টার অ্যাডমিন লগইন</h2>
+          <h2><span><span class="serial-badge">১</span>মাস্টার অ্যাডমিন লগইন</span></h2>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span style="font-size:0.8rem;">অবস্থা:</span>
             <span id="adminSessionStatusBadge" class="pill-tag pill-genuine">লকড</span>
@@ -1203,8 +1265,9 @@
             <button type="button" class="btn btn-red w-100" onclick="lockAdminSession()">🔒 লক করুন</button>
           </div>
         </div>
+
         <div class="card">
-          <h2>🔑 পাসওয়ার্ড পরিবর্তন (Firebase)</h2>
+          <h2><span><span class="serial-badge">২</span>পাসওয়ার্ড পরিবর্তন</span></h2>
           <input type="password" id="currentFirebaseAdminPassInput" placeholder="বর্তমান পাসওয়ার্ড (1234)" />
           <input type="password" id="newFirebaseAdminPassInput" placeholder="নতুন পাসওয়ার্ড" style="margin-top:6px;" />
           <input type="password" id="confirmFirebaseAdminPassInput" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" style="margin-top:6px;" />
@@ -1212,43 +1275,11 @@
         </div>
       </div>
 
-      <!-- ১০০০ রোবট এডিট ঘর (নাম, ঠিকানা, ছবি) -->
-      <div class="card" style="border:1.5px solid rgba(251, 191, 36, 0.55);">
-        <h2>
-          <span>🤖 ১০০০ রোবট অ্যাকাউন্ট (নাম, ঠিকানা ও প্রোফাইল ছবি এডিট)</span>
-          <button type="button" class="btn btn-gold" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleRobotManagerBox()">
-            ১০০০ রোবট ঘর খুলুন / বন্ধ করুন
-          </button>
-        </h2>
-        <div id="robot1000ManagerBox" style="display:none;">
-          <div style="display:flex; gap:8px; margin-bottom:8px;">
-            <input type="text" id="robotSearchInput" placeholder="রোবট নম্বর (১-১০০০), নাম বা ঠিকানা লিখুন..." oninput="renderRobot1000List()" />
-          </div>
-          <div class="list-scroll" id="robot1000ListContainer" style="max-height:360px;"></div>
-        </div>
-      </div>
-
-      <!-- ৬ জন রিসিভার ক্যাশিয়ার সেটআপ ও রিকোয়েস্ট বণ্টন -->
-      <div class="card" style="border:1.5px solid rgba(56, 189, 248, 0.55);">
-        <h2>
-          <span>👥 ৬ জন রিসিভার ক্যাশিয়ার সেটআপ ও রিকোয়েস্ট বণ্টন</span>
-          <button type="button" class="btn btn-blue" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleCashierAdminBox()">
-            ৬ ক্যাশিয়ার ঘর খুলুন / বন্ধ করুন
-          </button>
-        </h2>
-        <div id="cashierAdminSetupBox" style="display:none;">
-          <div class="grid-3" id="sixCashiersSetupGrid"></div>
-          <div style="margin-top:12px; border-top:1px solid var(--border); padding-top:10px;">
-            <div style="font-size:0.84rem; font-weight:800; color:var(--gold-2); margin-bottom:6px;">
-              📌 ডিপোজিট ও উইথড্র রিকোয়েস্ট আলাদা ক্যাশিয়ারকে বণ্টন করুন
-            </div>
-            <div class="list-scroll" id="masterDispatchRequestsList"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ক্যালকুলেটর ও লাইভ লেজার ব্যানার -->
+      <!-- সিরিয়াল ৩: লাইভ লেজার ও ক্যালকুলেটর ব্যানার -->
       <div class="colorful-ledger-banner">
+        <div style="font-size:0.88rem; font-weight:900; color:var(--gold-2); margin-bottom:8px;">
+          <span class="serial-badge">৩</span>অ্যাকাউন্ট লেজার ও বোর্ড জমা হিসাব
+        </div>
         <div class="colorful-banner-grid">
           <div class="ledger-box">
             <div style="font-size:0.76rem; color:var(--gold-2);">👤 অ্যাকাউন্ট হোল্ডার ক্যাশ</div>
@@ -1261,51 +1292,78 @@
             </div>
           </div>
           <div class="ledger-box">
-            <div style="font-size:0.76rem; color:#34d399;">🎲 ২০% বোর্ড জমা ও মালিক লাভ</div>
+            <div style="font-size:0.76rem; color:#34d399;">🎲 ২০% বোর্ড জমা ও লাভ</div>
             <div class="ledger-main-num" id="bannerBoard20Total">৳ 0.00</div>
-            <div class="ledger-sub-line" id="bannerOwnerPnlDetail">আজকের কালেক্ট: ৳ 0.00 | আউট: ৳ 0.00</div>
+            <div class="ledger-sub-line" id="bannerOwnerPnlDetail">কালেক্ট: ৳ 0.00 | আউট: ৳ 0.00</div>
             <button type="button" class="btn btn-dark w-100" style="padding:6px;" onclick="resetDailyOwnerFund()">🔄 ফান্ড 0.00 করুন</button>
           </div>
         </div>
       </div>
 
-      <!-- সিরিয়াল রেজিস্ট্রেশনকৃত ইউজার কন্ট্রোল (অ্যাডমিন থেকে গোপন পাসওয়ার্ড দৃশ্যমান) -->
+      <!-- সিরিয়াল ৪: ২০০ প্লেয়ার (নাম ও ছবি এডিট) -->
+      <div class="card" style="border:1.5px solid rgba(251, 191, 36, 0.55);">
+        <h2>
+          <span><span class="serial-badge">৪</span>২০০ খেলোয়াড় অ্যাকাউন্ট (নাম ও ছবি এডিট)</span>
+          <button type="button" class="btn btn-gold" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleRobotManagerBox()">
+            ২০০ খেলোয়াড় ঘর খুলুন / বন্ধ করুন
+          </button>
+        </h2>
+        <div id="robot1000ManagerBox" style="display:none;">
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input type="text" id="robotSearchInput" placeholder="নম্বর (১-২০০) বা নাম লিখুন..." oninput="renderRobot200List()" />
+          </div>
+          <div class="list-scroll" id="robot1000ListContainer" style="max-height:360px;"></div>
+        </div>
+      </div>
+
+      <!-- সিরিয়াল ৫: রেজিস্ট্রেশনকৃত ইউজার অ্যাকাউন্ট -->
       <div class="card">
-        <h2>📋 রেজিস্ট্রেশনকৃত ইউজার অ্যাকাউন্ট (লক • ১ টিক • ২ টিক • ডিলিট)</h2>
+        <h2><span><span class="serial-badge">৫</span>রেজিস্ট্রেশনকৃত ইউজার অ্যাকাউন্ট (লক • ১ টিক • ২ টিক • ডিলিট)</span></h2>
         <div class="list-scroll" id="adminSerialUsersList"></div>
       </div>
 
-      <!-- পুল লিমিট ও সরাসরি কয়েন অ্যাডজাস্ট (পুরনো কমন নাম্বার সেটআপ বাদ দেওয়া হয়েছে কারণ ক্যাশিয়ার নিজের নাম্বার পরিবর্তন করবে) -->
+      <!-- সিরিয়াল ৬ ও ৭: পুল লিমিট ও ফোন নাম্বার দিয়ে কয়েন যোগ/বিয়োগ -->
       <div class="grid-2">
         <div class="card">
-          <h2>🎯 পুল লিমিট সেটিংস</h2>
+          <h2><span><span class="serial-badge">৬</span>পুল লিমিট ও পেমেন্ট নাম্বার সেটিংস</span></h2>
           <label>পুল সর্বনিম্ন ও সর্বোচ্চ লিমিট</label>
           <div style="display:flex; gap:6px;">
             <input type="number" id="adminMinLimitInput" value="10000" />
             <input type="number" id="adminMaxLimitInput" value="15000" />
           </div>
-          <button type="button" class="btn btn-gold w-100" onclick="saveRobotLimits()">লিমিট সেভ করুন</button>
+          <label>বিকাশ পেমেন্ট নাম্বার</label>
+          <input type="text" id="adminBkashNumberInput" value="01700000000" />
+          <label>নগদ পেমেন্ট নাম্বার</label>
+          <input type="text" id="adminNagadNumberInput" value="01800000000" />
+          <button type="button" class="btn btn-gold w-100" onclick="saveRobotLimits()">সেটিংস সেভ করুন</button>
         </div>
+
         <div class="card">
-          <h2>🎛️ সরাসরি ইউজার কয়েন যোগ/বিয়োগ</h2>
-          <input type="text" id="adminTargetUser" readonly />
-          <input type="number" id="adminAdjustAmount" value="500" style="margin-top:6px;" />
+          <h2><span><span class="serial-badge">৭</span>ফোন নাম্বার দিয়ে কয়েন যোগ / বিয়োগ</span></h2>
+          <label style="margin-top:0;">ইউজার ফোন নাম্বার দিয়ে খুঁজুন (01XXXXXXXXX)</label>
+          <input type="tel" id="adminTargetPhoneInput" placeholder="ফোন নাম্বার লিখুন" oninput="previewAdminPhoneAccount()" />
+          <div id="adminPhoneMatchedInfo" style="font-size:0.75rem; color:var(--gold-2); margin-top:4px; min-height:18px;"></div>
+          <label>টাকার পরিমাণ</label>
+          <input type="number" id="adminAdjustAmount" value="500" />
           <div style="display:flex; gap:8px; margin-top:8px;">
-            <button type="button" class="btn btn-green" style="flex:1;" onclick="adminAdjustCoins(1)">+ যোগ</button>
-            <button type="button" class="btn btn-red" style="flex:1;" onclick="adminAdjustCoins(-1)">- বিয়োগ</button>
+            <button type="button" class="btn btn-green" style="flex:1;" onclick="adminAdjustCoinsByPhone(1)">+ যোগ করুন</button>
+            <button type="button" class="btn btn-red" style="flex:1;" onclick="adminAdjustCoinsByPhone(-1)">- বিয়োগ করুন</button>
           </div>
         </div>
       </div>
 
-      <!-- ডিপোজিট ও উইথড্র রিকোয়েস্ট যাচাই -->
-      <div class="grid-2">
-        <div class="card">
-          <h2>📥 ডিপোজিট রিকোয়েস্ট</h2>
-          <div class="list-scroll" id="adminBuyRequestsList"></div>
-        </div>
-        <div class="card">
-          <h2>📤 উইথড্র রিকোয়েস্ট</h2>
-          <div class="list-scroll" id="adminSellRequestsList"></div>
+      <!-- সিরিয়াল ৮: ডিপোজিট ও উইথড্র রিকোয়েস্ট যাচাই -->
+      <div class="card">
+        <h2><span><span class="serial-badge">৮</span>ডিপোজিট ও উইথড্র রিকোয়েস্ট যাচাই</span></h2>
+        <div class="grid-2">
+          <div>
+            <div style="font-size:0.84rem; font-weight:800; color:var(--gold-2); margin-bottom:6px;">📥 ডিপোজিট রিকোয়েস্ট</div>
+            <div class="list-scroll" id="adminBuyRequestsList"></div>
+          </div>
+          <div>
+            <div style="font-size:0.84rem; font-weight:800; color:#34d399; margin-bottom:6px;">📤 উইথড্র রিকোয়েস্ট</div>
+            <div class="list-scroll" id="adminSellRequestsList"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1327,6 +1385,56 @@
 
   <script>
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // কাস্টম ইন-অ্যাপ নোটিফিকেশন ও ডায়ালগ (ওয়েবসাইটের URL দেখায় না)
+    let toastTimeoutId = null;
+    function showCustomNotice(message, durationMs = 2800) {
+      const el = document.getElementById("customToastBanner");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        el.classList.remove("show");
+      }, durationMs);
+    }
+
+    function showCustomAlert(message) {
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById("customDialogBackdrop");
+        const msgEl = document.getElementById("customDialogMsg");
+        const btnsEl = document.getElementById("customDialogBtns");
+        msgEl.textContent = message;
+        btnsEl.innerHTML = `<button type="button" class="btn btn-gold" id="customDialogOkBtn">ঠিক আছে</button>`;
+        backdrop.classList.add("show");
+        document.getElementById("customDialogOkBtn").onclick = () => {
+          backdrop.classList.remove("show");
+          resolve(true);
+        };
+      });
+    }
+
+    function showCustomConfirm(message) {
+      return new Promise((resolve) => {
+        const backdrop = document.getElementById("customDialogBackdrop");
+        const msgEl = document.getElementById("customDialogMsg");
+        const btnsEl = document.getElementById("customDialogBtns");
+        msgEl.textContent = message;
+        btnsEl.innerHTML = `
+          <button type="button" class="btn btn-dark" id="customDialogCancelBtn">বাতিল</button>
+          <button type="button" class="btn btn-red" id="customDialogConfirmBtn">নিশ্চিত</button>
+        `;
+        backdrop.classList.add("show");
+        document.getElementById("customDialogCancelBtn").onclick = () => {
+          backdrop.classList.remove("show");
+          resolve(false);
+        };
+        document.getElementById("customDialogConfirmBtn").onclick = () => {
+          backdrop.classList.remove("show");
+          resolve(true);
+        };
+      });
+    }
 
     // ১. ব্যাকগ্রাউন্ড নির্ভুল ক্যালকুলেটর
     const BackgroundCalculator = {
@@ -1369,7 +1477,7 @@
       try { await fbPut(path, data); } catch (_) {}
     }
 
-    // ৩. ১০০০ রোবট পুল (নাম, ঠিকানা, ছবি)
+    // ৩. ২০০ খেলোয়াড় পুল (নাম ও ছবি এডিট করার সুবিধা, কোনো "রোবট" বা পরিচয় প্রকাশ ছাড়া)
     const REAL_FIRST_NAMES = [
       "নুসরাত", "সুমাইয়া", "তাসনিম", "মেহজাবিন", "মাহিয়া", "ফাতেমা", "তাবাসসুম", "মীম",
       "জান্নাত", "শ্রাবণী", "পূর্ণিমা", "অন্তরা", "সাদিয়া", "রাইসা", "তানহা", "ইশরাত",
@@ -1379,11 +1487,6 @@
     const REAL_LAST_NAMES = [
       "জাহান", "আক্তার", "চৌধুরী", "ইসলাম", "হক", "রহমান", "খাতুন", "আহমেদ",
       "সুলতানা", "মাহমুদ", "হোসেন", "নূর", "ফারজানা", "মালিক", "রাইদা", "কবির"
-    ];
-    const BD_ADDRESSES = [
-      "মোহাম্মদপুর, ঢাকা", "মিরপুর-১০, ঢাকা", "ধানমন্ডি, ঢাকা", "উত্তরা, ঢাকা",
-      "যাত্রাবাড়ী, ঢাকা", "ফার্মগেট, ঢাকা", "চট্টগ্রাম সদর", "সিলেট জিন্দাবাজার",
-      "রাজশাহী সাহেববাজার", "খুলনা শিববাড়ী", "কুমিল্লা কান্দিরপাড়", "বগুড়া সাতমাথা"
     ];
     const AVATAR_COLORS = ["#ec4899", "#f43f5e", "#a855f7", "#10b981", "#f59e0b", "#3b82f6", "#06b6d4", "#e11d48"];
 
@@ -1407,19 +1510,17 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    function createThousandRobots() {
+    function createTwoHundredPlayers() {
       const list = [];
-      for (let i = 1; i <= 1000; i++) {
+      for (let i = 1; i <= 200; i++) {
         const fn = REAL_FIRST_NAMES[(i * 7) % REAL_FIRST_NAMES.length];
         const ln = REAL_LAST_NAMES[(i * 11 + Math.floor(i / 32)) % REAL_LAST_NAMES.length];
-        const addr = BD_ADDRESSES[(i * 5 + Math.floor(i / 17)) % BD_ADDRESSES.length];
         const bg = AVATAR_COLORS[i % AVATAR_COLORS.length];
         const fullName = `${fn} ${ln}`;
         list.push({
           index: i,
-          id: `PL-${String(i).padStart(4, "0")}`,
+          id: `PL-${String(i).padStart(3, "0")}`,
           name: fullName,
-          address: addr,
           avatarColor: bg,
           avatar: makeHumanAvatarDataUri(fullName, bg),
           walletBalance: 500 + ((i * 75) % 4500),
@@ -1429,39 +1530,36 @@
       return list;
     }
 
-    const PLAYER_POOL_1000 = createThousandRobots();
+    const PLAYER_POOL_200 = createTwoHundredPlayers();
 
-    function loadCustomRobotsFromStorage() {
+    function loadCustomPlayersFromStorage() {
       try {
-        const saved = JSON.parse(localStorage.getItem("ludu_kote_robots_1000") || "{}");
+        const saved = JSON.parse(localStorage.getItem("ludu_kote_players_200") || "{}");
         Object.keys(saved).forEach((id) => {
-          const bot = PLAYER_POOL_1000.find((b) => b.id === id);
-          if (bot && saved[id]) {
-            if (saved[id].name) bot.name = saved[id].name;
-            if (saved[id].address) bot.address = saved[id].address;
-            if (saved[id].avatar) bot.avatar = saved[id].avatar;
-            if (typeof saved[id].walletBalance === "number") bot.walletBalance = saved[id].walletBalance;
+          const pl = PLAYER_POOL_200.find((b) => b.id === id);
+          if (pl && saved[id]) {
+            if (saved[id].name) pl.name = saved[id].name;
+            if (saved[id].avatar) pl.avatar = saved[id].avatar;
+            if (typeof saved[id].walletBalance === "number") pl.walletBalance = saved[id].walletBalance;
           }
         });
       } catch (_) {}
     }
 
-    function saveCustomRobotOverride(bot) {
+    function saveCustomPlayerOverride(pl) {
       try {
-        const saved = JSON.parse(localStorage.getItem("ludu_kote_robots_1000") || "{}");
-        saved[bot.id] = {
-          name: bot.name,
-          address: bot.address,
-          avatar: bot.avatar,
-          walletBalance: bot.walletBalance
+        const saved = JSON.parse(localStorage.getItem("ludu_kote_players_200") || "{}");
+        saved[pl.id] = {
+          name: pl.name,
+          avatar: pl.avatar,
+          walletBalance: pl.walletBalance
         };
-        localStorage.setItem("ludu_kote_robots_1000", JSON.stringify(saved));
+        localStorage.setItem("ludu_kote_players_200", JSON.stringify(saved));
       } catch (_) {}
-      syncFirebase(`robots_custom/${bot.id}`, {
-        name: bot.name,
-        address: bot.address,
-        avatar: bot.avatar,
-        walletBalance: bot.walletBalance
+      syncFirebase(`players_200/${pl.id}`, {
+        name: pl.name,
+        avatar: pl.avatar,
+        walletBalance: pl.walletBalance
       });
     }
 
@@ -1469,23 +1567,22 @@
       const box = document.getElementById("robot1000ManagerBox");
       const willShow = box.style.display === "none";
       box.style.display = willShow ? "block" : "none";
-      if (willShow) renderRobot1000List();
+      if (willShow) renderRobot200List();
     }
 
-    function renderRobot1000List() {
+    function renderRobot200List() {
       const container = document.getElementById("robot1000ListContainer");
       const q = (document.getElementById("robotSearchInput")?.value || "").trim().toLowerCase();
-      let filtered = PLAYER_POOL_1000;
+      let filtered = PLAYER_POOL_200;
       if (q) {
-        filtered = PLAYER_POOL_1000.filter(
+        filtered = PLAYER_POOL_200.filter(
           (b) =>
             String(b.index) === q ||
             b.id.toLowerCase().includes(q) ||
-            b.name.toLowerCase().includes(q) ||
-            (b.address || "").toLowerCase().includes(q)
+            b.name.toLowerCase().includes(q)
         );
       }
-      const slice = filtered.slice(0, 60);
+      const slice = filtered.slice(0, 50);
       container.innerHTML =
         slice
           .map(
@@ -1493,12 +1590,8 @@
           <div class="robot-edit-row">
             <img id="botImg_${b.id}" src="${b.avatar}" class="avatar-circle" alt="p" />
             <div>
-              <div style="font-size:0.68rem; color:var(--gold);">#${b.index} • ওয়ালেট: ৳${b.walletBalance}</div>
+              <div style="font-size:0.68rem; color:var(--gold);">#${b.index} / ২০০ • ৳${b.walletBalance}</div>
               <input type="text" id="botName_${b.id}" value="${b.name}" placeholder="নাম" style="padding:5px 7px; font-size:0.76rem;" />
-            </div>
-            <div>
-              <div style="font-size:0.68rem; color:var(--muted);">ঠিকানা</div>
-              <input type="text" id="botAddr_${b.id}" value="${b.address || ""}" placeholder="ঠিকানা" style="padding:5px 7px; font-size:0.76rem;" />
             </div>
             <div>
               <div style="font-size:0.68rem; color:var(--muted);">নতুন ছবি</div>
@@ -1509,41 +1602,39 @@
         `
           )
           .join("") +
-        (filtered.length > 60
-          ? `<div class="tx-card" style="text-align:center;">মোট ${PLAYER_POOL_1000.length} রোবট আছে। যেকোনো ১–১০০০ নম্বর, নাম বা ঠিকানা দিয়ে খুঁজুন।</div>`
+        (filtered.length > 50
+          ? `<div class="tx-card" style="text-align:center;">মোট ${PLAYER_POOL_200.length} খেলোয়াড় আছে। ১–২০০ নম্বর বা নাম লিখে খুঁজুন।</div>`
           : "");
     }
 
     function handleBotPhotoUpload(event, botId) {
       const file = event.target.files?.[0];
       if (!file) return;
-      const bot = PLAYER_POOL_1000.find((b) => b.id === botId);
-      if (!bot) return;
+      const pl = PLAYER_POOL_200.find((b) => b.id === botId);
+      if (!pl) return;
       const reader = new FileReader();
       reader.onload = (e) => {
-        bot.avatar = e.target.result;
+        pl.avatar = e.target.result;
         const imgEl = document.getElementById(`botImg_${botId}`);
-        if (imgEl) imgEl.src = bot.avatar;
-        saveCustomRobotOverride(bot);
+        if (imgEl) imgEl.src = pl.avatar;
+        saveCustomPlayerOverride(pl);
+        showCustomNotice(`#${pl.index} খেলোয়াড়ের ছবি আপডেট হয়েছে।`);
       };
       reader.readAsDataURL(file);
     }
 
     function saveBotNameEdit(botId) {
-      const bot = PLAYER_POOL_1000.find((b) => b.id === botId);
+      const pl = PLAYER_POOL_200.find((b) => b.id === botId);
       const nameInput = document.getElementById(`botName_${botId}`);
-      const addrInput = document.getElementById(`botAddr_${botId}`);
-      if (!bot || !nameInput) return;
+      if (!pl || !nameInput) return;
       const newName = nameInput.value.trim();
-      const newAddr = addrInput ? addrInput.value.trim() : bot.address;
       if (!newName) return;
-      bot.name = newName;
-      bot.address = newAddr;
-      saveCustomRobotOverride(bot);
-      alert(`#${bot.index} আপডেট হয়েছে: ${newName} (${newAddr || "ঠিকানা সেট"})`);
+      pl.name = newName;
+      saveCustomPlayerOverride(pl);
+      showCustomNotice(`#${pl.index} খেলোয়াড়ের নাম সেভ হয়েছে: ${newName}`);
     }
 
-    // ৪. অডিও ইঞ্জিন (টপ টপ স্টেপ সাউন্ডসহ)
+    // ৪. অডিও ইঞ্জিন
     const audioState = { enabled: true, volume: 1.0, ctx: null };
     function ensureAudioCtx() {
       try {
@@ -1575,7 +1666,6 @@
     function playDiceSound() {
       [280, 360, 440, 520, 390, 480].forEach((f, i) => playTone(f, 0.09, "triangle", 0.9, i * 0.22));
     }
-    // প্রতিটি ঘরে স্টপ নেওয়ার সময় 'টপ টপ' আওয়াজ
     function playTopTopStepSound() {
       playTone(620, 0.045, "triangle", 0.95, 0);
       playTone(340, 0.055, "sine", 0.9, 0.035);
@@ -1592,7 +1682,7 @@
       [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => playTone(n, 0.25, "triangle", 1.0, idx * 0.12));
     }
 
-    // ৫. স্টেট ও ৬ জন ক্যাশিয়ার সিস্টেম
+    // ৫. স্টেট
     const COLORS = ["red", "green", "yellow", "blue"];
     const COLOR_BN = { red: "লাল", green: "সবুজ", yellow: "হলুদ", blue: "নীল" };
     const MAIN_TRACK = [
@@ -1615,21 +1705,6 @@
       yellow: [[10,10],[10,13],[13,10],[13,13]],
       blue: [[10,1],[10,4],[13,1],[13,4]]
     };
-
-    function createDefaultSixCashiers() {
-      const defaults = [
-        { id: "CSH-1", name: "ক্যাশিয়ার ১", bkash: "01711000001", nagad: "01811000001", wallet: 0 },
-        { id: "CSH-2", name: "ক্যাশিয়ার ২", bkash: "01711000002", nagad: "01811000002", wallet: 0 },
-        { id: "CSH-3", name: "ক্যাশিয়ার ৩", bkash: "01711000003", nagad: "01811000003", wallet: 0 },
-        { id: "CSH-4", name: "ক্যাশিয়ার ৪", bkash: "01711000004", nagad: "01811000004", wallet: 0 },
-        { id: "CSH-5", name: "ক্যাশিয়ার ৫", bkash: "01711000005", nagad: "01811000005", wallet: 0 },
-        { id: "CSH-6", name: "ক্যাশিয়ার ৬", bkash: "01711000006", nagad: "01811000006", wallet: 0 }
-      ];
-      return defaults.map((c, idx) => ({
-        ...c,
-        avatar: makeHumanAvatarDataUri(c.name, AVATAR_COLORS[idx % AVATAR_COLORS.length], "💼")
-      }));
-    }
 
     const state = {
       currentStep: 1,
@@ -1656,9 +1731,8 @@
       robotRangeMin: 10000,
       robotRangeMax: 15000,
       robotPoolBalance: 12500,
-      cashiers: createDefaultSixCashiers(),
-      activeCashierId: "CSH-1",
-      cashierTransfers: [],
+      merchantBkash: "01700000000",
+      merchantNagad: "01800000000",
       robotHistory: {},
       buyRequests: [],
       sellRequests: [],
@@ -1689,10 +1763,9 @@
           isLoggedIn: state.isLoggedIn,
           accountNo: state.accountNo
         }));
-        localStorage.setItem("ludu_kote_cashiers_v1", JSON.stringify({
-          cashiers: state.cashiers,
-          activeCashierId: state.activeCashierId,
-          cashierTransfers: state.cashierTransfers,
+        localStorage.setItem("ludu_kote_wallet_v2", JSON.stringify({
+          merchantBkash: state.merchantBkash,
+          merchantNagad: state.merchantNagad,
           buyRequests: state.buyRequests,
           sellRequests: state.sellRequests
         }));
@@ -1701,13 +1774,12 @@
 
     function restoreAllStateLocally() {
       try {
-        const cData = JSON.parse(localStorage.getItem("ludu_kote_cashiers_v1") || "null");
-        if (cData) {
-          if (Array.isArray(cData.cashiers) && cData.cashiers.length === 6) state.cashiers = cData.cashiers;
-          if (cData.activeCashierId) state.activeCashierId = cData.activeCashierId;
-          if (Array.isArray(cData.cashierTransfers)) state.cashierTransfers = cData.cashierTransfers;
-          if (Array.isArray(cData.buyRequests)) state.buyRequests = cData.buyRequests;
-          if (Array.isArray(cData.sellRequests)) state.sellRequests = cData.sellRequests;
+        const wData = JSON.parse(localStorage.getItem("ludu_kote_wallet_v2") || "null");
+        if (wData) {
+          if (wData.merchantBkash) state.merchantBkash = wData.merchantBkash;
+          if (wData.merchantNagad) state.merchantNagad = wData.merchantNagad;
+          if (Array.isArray(wData.buyRequests)) state.buyRequests = wData.buyRequests;
+          if (Array.isArray(wData.sellRequests)) state.sellRequests = wData.sellRequests;
         }
         const accs = JSON.parse(localStorage.getItem("ludu_kote_accounts_v2") || "[]");
         if (Array.isArray(accs)) state.registeredAccounts = accs;
@@ -1746,16 +1818,18 @@
     }
 
     function formatWalletLabel() {
-      if (state.gameMode === "free") return `ফ্রি কয়েন: ${Math.floor(state.freeCoins)}`;
+      if (state.gameMode === "free") return `ফ্রি: ${Math.floor(state.freeCoins)}`;
       const val = Number(state.userCoins || 0);
-      return val === 0 ? "ব্যালেন্স: 00" : `ব্যালেন্স: ৳ ${val.toFixed(2).replace(/\.00$/, "")}`;
+      return val === 0 ? "৳ 00" : `৳ ${val.toFixed(2).replace(/\.00$/, "")}`;
     }
 
     function updateBalanceUI() {
-      const label = formatWalletLabel();
+      const fullLabel = state.gameMode === "free"
+        ? `ফ্রি কয়েন: ${Math.floor(state.freeCoins)}`
+        : (Number(state.userCoins || 0) === 0 ? "ব্যালেন্স: 00" : `ব্যালেন্স: ৳ ${Number(state.userCoins || 0).toFixed(2).replace(/\.00$/, "")}`);
       ["step2BalancePill", "step3BalancePill", "step4BalancePill"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.textContent = label;
+        if (el) el.textContent = fullLabel;
       });
       const topBar = document.getElementById("activeUserTopBar");
       if (topBar) {
@@ -1764,12 +1838,13 @@
           const topName = document.getElementById("topBarName");
           const topWallet = document.getElementById("topBarWallet");
           const topAvatar = document.getElementById("topBarAvatar");
-          if (topName) topName.textContent = `${state.userName} (${state.accountNo})`;
-          if (topWallet) topWallet.textContent = label;
+          if (topName) topName.textContent = state.userName;
+          if (topWallet) topWallet.textContent = `ব্যালেন্স: ${formatWalletLabel()}`;
           if (topAvatar) topAvatar.src = state.userAvatar || makeHumanAvatarDataUri(state.userName, "#f59e0b", "😎");
         } else {
           topBar.classList.remove("show");
           document.getElementById("userPasswordChangeCard").style.display = "none";
+          document.getElementById("quickWalletModalCard").style.display = "none";
         }
       }
     }
@@ -1795,10 +1870,112 @@
       }
     }
 
+    // টপ বার থেকে ডিপোজিট / উইথড্র পপআপ
+    function quickOpenWalletModal(mode) {
+      if (!state.isLoggedIn) {
+        showCustomAlert("আগে লগইন করুন।");
+        return;
+      }
+      const card = document.getElementById("quickWalletModalCard");
+      const depBox = document.getElementById("quickDepositFields");
+      const witBox = document.getElementById("quickWithdrawFields");
+      const titleEl = document.getElementById("quickWalletTitle");
+      card.style.display = "block";
+      if (mode === "deposit") {
+        titleEl.textContent = "💰 ডিপোজিট করুন";
+        depBox.style.display = "block";
+        witBox.style.display = "none";
+        updateQuickDepositNumber();
+      } else {
+        titleEl.textContent = "💸 উইথড্র করুন";
+        depBox.style.display = "none";
+        witBox.style.display = "block";
+      }
+    }
+
+    function closeQuickWalletModal() {
+      document.getElementById("quickWalletModalCard").style.display = "none";
+    }
+
+    function updateQuickDepositNumber() {
+      const m = document.getElementById("quickBuyMethod")?.value || "bkash";
+      const inp = document.getElementById("quickMerchantDisplay");
+      if (inp) inp.value = m === "nagad" ? state.merchantNagad : state.merchantBkash;
+    }
+
+    function copyQuickMerchant() {
+      const inp = document.getElementById("quickMerchantDisplay");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inp.value).catch(() => {});
+      }
+      showCustomNotice("নাম্বার কপি হয়েছে: " + inp.value);
+    }
+
+    function submitQuickDeposit() {
+      const method = document.getElementById("quickBuyMethod").value;
+      const amount = parseFloat(document.getElementById("quickBuyAmount").value);
+      const senderPhone = document.getElementById("quickBuySenderPhone").value.trim();
+      const trxId = document.getElementById("quickBuyTrxId").value.trim();
+      if (isNaN(amount) || amount <= 0) { showCustomAlert("সঠিক টাকার পরিমাণ দিন।"); return; }
+      if (!senderPhone || senderPhone.length < 10) { showCustomAlert("কোন নাম্বার থেকে টাকা পাঠিয়েছেন তা লিখুন।"); return; }
+      if (!trxId) { showCustomAlert("ট্র্যানজেকশন আইডি (TrxID) লিখুন।"); return; }
+      const req = {
+        id: "BUY-" + Date.now(),
+        type: "deposit",
+        accountNo: state.accountNo,
+        user: state.userName,
+        userPhone: state.userPhone,
+        senderPhone,
+        method: method === "bkash" ? "বিকাশ" : "নগদ",
+        amount,
+        trxId,
+        status: "pending",
+        time: new Date().toLocaleTimeString("bn-BD")
+      };
+      state.buyRequests.unshift(req);
+      persistAllStateLocally();
+      document.getElementById("quickBuySenderPhone").value = "";
+      document.getElementById("quickBuyTrxId").value = "";
+      closeQuickWalletModal();
+      renderAdminLists();
+      syncFirebase("transactions/" + req.id, req);
+      showCustomNotice("ডিপোজিট রিকোয়েস্ট জমা হয়েছে।");
+    }
+
+    function submitQuickWithdraw() {
+      const method = document.getElementById("quickSellMethod").value;
+      const amount = parseFloat(document.getElementById("quickSellAmount").value);
+      const accountNo = document.getElementById("quickSellAccount").value.trim();
+      if (isNaN(amount) || amount <= 0) { showCustomAlert("সঠিক পরিমাণ দিন।"); return; }
+      if (state.userCoins < amount) { showCustomAlert("আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!"); return; }
+      if (!accountNo || accountNo.length < 11) { showCustomAlert("সঠিক বিকাশ বা নগদ নাম্বার দিন।"); return; }
+      state.userCoins = BackgroundCalculator.sub(state.userCoins, amount);
+      syncActiveAccountCoinsToRecord();
+      updateBalanceUI();
+      const req = {
+        id: "SELL-" + Date.now(),
+        type: "withdraw",
+        accountNoOwner: state.accountNo,
+        user: state.userName,
+        method: method === "bkash" ? "বিকাশ" : "নগদ",
+        amount,
+        accountNo,
+        status: "pending",
+        time: new Date().toLocaleTimeString("bn-BD")
+      };
+      state.sellRequests.unshift(req);
+      persistAllStateLocally();
+      document.getElementById("quickSellAccount").value = "";
+      closeQuickWalletModal();
+      renderAdminLists();
+      syncFirebase("transactions/" + req.id, req);
+      showCustomNotice("উইথড্র রিকোয়েস্ট সাবমিট হয়েছে।");
+    }
+
     // ইউজার পাসওয়ার্ড পরিবর্তন
     function togglePasswordChangeBox() {
       if (!state.isLoggedIn) {
-        alert("আগে লগইন করুন।");
+        showCustomAlert("আগে লগইন করুন।");
         return;
       }
       const card = document.getElementById("userPasswordChangeCard");
@@ -1813,29 +1990,17 @@
       const newP = document.getElementById("newUserPassInput").value.trim();
       const confP = document.getElementById("confirmUserPassInput").value.trim();
       const acc = state.registeredAccounts.find((a) => a.accountNo === state.accountNo);
-      if (!acc) {
-        alert("অ্যাকাউন্ট পাওয়া যায়নি।");
-        return;
-      }
-      if (!oldP || oldP !== acc.password) {
-        alert("পুরনো পাসওয়ার্ড সঠিক নয়!");
-        return;
-      }
-      if (!newP || newP.length < 4) {
-        alert("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।");
-        return;
-      }
-      if (newP !== confP) {
-        alert("নতুন পাসওয়ার্ড ও নিশ্চিত পাসওয়ার্ড মেলেনি।");
-        return;
-      }
+      if (!acc) { showCustomAlert("অ্যাকাউন্ট পাওয়া যায়নি।"); return; }
+      if (!oldP || oldP !== acc.password) { showCustomAlert("পুরনো পাসওয়ার্ড সঠিক নয়!"); return; }
+      if (!newP || newP.length < 4) { showCustomAlert("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।"); return; }
+      if (newP !== confP) { showCustomAlert("নতুন পাসওয়ার্ড ও নিশ্চিত পাসওয়ার্ড মেলেনি।"); return; }
       acc.password = newP;
       state.userPassword = newP;
       persistAllStateLocally();
       syncFirebase(`users/${acc.accountNo}`, acc);
       document.getElementById("userPasswordChangeCard").style.display = "none";
       renderAdminSerialUsers();
-      alert("আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
+      showCustomNotice("আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
     }
 
     // ৬. ধাপে ধাপে নেভিগেশন
@@ -1890,11 +2055,11 @@
       const name = document.getElementById("regNameInput").value.trim();
       const phone = document.getElementById("regPhoneInput").value.trim();
       const pass = document.getElementById("regPasswordInput").value.trim();
-      if (!name) { alert("আপনার নাম লিখুন।"); return; }
-      if (!phone || phone.length < 10) { alert("সঠিক ফোন নাম্বার দিন।"); return; }
-      if (!pass) { alert("পাসওয়ার্ড দিন।"); return; }
+      if (!name) { showCustomAlert("আপনার নাম লিখুন।"); return; }
+      if (!phone || phone.length < 10) { showCustomAlert("সঠিক ফোন নাম্বার দিন।"); return; }
+      if (!pass) { showCustomAlert("পাসওয়ার্ড দিন।"); return; }
       if (state.registeredAccounts.some((a) => a.phone === phone)) {
-        alert("এই ফোন নাম্বার দিয়ে ইতিমধ্যে রেজিস্ট্রেশন করা হয়েছে! অ্যাডমিন ডিলিট না করা পর্যন্ত আর রেজিস্ট্রেশন করা যাবে না।");
+        showCustomAlert("এই ফোন নাম্বার দিয়ে ইতিমধ্যে রেজিস্ট্রেশন করা হয়েছে!");
         return;
       }
       if (!state.userAvatar) {
@@ -1922,19 +2087,10 @@
     function submitStep1Login() {
       const phone = document.getElementById("loginPhoneInput").value.trim();
       const pass = document.getElementById("loginPasswordInput").value.trim();
-      if (!phone || !pass) {
-        alert("ফোন নাম্বার এবং পাসওয়ার্ড দিন।");
-        return;
-      }
+      if (!phone || !pass) { showCustomAlert("ফোন নাম্বার এবং পাসওয়ার্ড দিন।"); return; }
       const found = state.registeredAccounts.find((a) => a.phone === phone && a.password === pass);
-      if (!found) {
-        alert("ফোন নাম্বার বা পাসওয়ার্ড সঠিক নয়!");
-        return;
-      }
-      if (found.locked) {
-        alert("আপনার অ্যাকাউন্ট লক করা আছে।");
-        return;
-      }
+      if (!found) { showCustomAlert("ফোন নাম্বার বা পাসওয়ার্ড সঠিক নয়!"); return; }
+      if (found.locked) { showCustomAlert("আপনার অ্যাকাউন্ট লক করা আছে।"); return; }
       applyAccountToActiveState(found);
       persistAllStateLocally();
       goToStep(2);
@@ -1961,17 +2117,8 @@
       goToStep(4);
     }
 
-    function getAssignedCashierForCurrentUser() {
-      const idx = state.registeredAccounts.findIndex((a) => a.accountNo === state.accountNo);
-      const safeIdx = idx >= 0 ? idx % state.cashiers.length : 0;
-      return state.cashiers[safeIdx] || state.cashiers[0];
-    }
-
     function renderStep4Lobby() {
       updateBalanceUI();
-      const csh = getAssignedCashierForCurrentUser();
-      const badge = document.getElementById("assignedCashierBadge");
-      if (badge && csh) badge.textContent = `অ্যাসাইনকৃত ক্যাশিয়ার: ${csh.name}`;
       updateDepositMerchantNumber();
       const isFree = state.gameMode === "free";
       document.getElementById("paidStakeBannerContent").style.display = isFree ? "none" : "block";
@@ -2013,9 +2160,8 @@
     function updateDepositMerchantNumber() {
       const method = document.getElementById("buyMethodSelect").value;
       const numInput = document.getElementById("merchantNumberDisplay");
-      const csh = getAssignedCashierForCurrentUser();
-      if (numInput && csh) {
-        numInput.value = method === "nagad" ? csh.nagad : csh.bkash;
+      if (numInput) {
+        numInput.value = method === "nagad" ? state.merchantNagad : state.merchantBkash;
       }
     }
 
@@ -2025,13 +2171,13 @@
         navigator.clipboard.writeText(input.value).catch(() => {});
       }
       input.select();
-      alert("নাম্বার কপি হয়েছে: " + input.value);
+      showCustomNotice("নাম্বার কপি হয়েছে: " + input.value);
     }
 
-    function onSelectStakeAndStart(amt) {
+    async function onSelectStakeAndStart(amt) {
       state.selectedStake = amt;
       if (state.userCoins < amt) {
-        alert(`আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই! অনুগ্রহ করে ডিপোজিট করুন।`);
+        await showCustomAlert("আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই! অনুগ্রহ করে ডিপোজিট করুন।");
         document.getElementById("buyAmountInput").value = amt;
         toggleStep4PayPanel("deposit");
         return;
@@ -2051,10 +2197,9 @@
       const amount = parseFloat(document.getElementById("buyAmountInput").value);
       const senderPhone = document.getElementById("buySenderPhoneInput").value.trim();
       const trxId = document.getElementById("buyTrxIdInput").value.trim();
-      if (isNaN(amount) || amount <= 0) { alert("সঠিক টাকার পরিমাণ দিন।"); return; }
-      if (!senderPhone || senderPhone.length < 10) { alert("কোন নাম্বার থেকে টাকা পাঠিয়েছেন তা লিখুন।"); return; }
-      if (!trxId) { alert("ট্র্যানজেকশন আইডি (TrxID) লিখুন।"); return; }
-      const assignedCsh = getAssignedCashierForCurrentUser();
+      if (isNaN(amount) || amount <= 0) { showCustomAlert("সঠিক টাকার পরিমাণ দিন।"); return; }
+      if (!senderPhone || senderPhone.length < 10) { showCustomAlert("কোন নাম্বার থেকে টাকা পাঠিয়েছেন তা লিখুন।"); return; }
+      if (!trxId) { showCustomAlert("ট্র্যানজেকশন আইডি (TrxID) লিখুন।"); return; }
       const req = {
         id: "BUY-" + Date.now(),
         type: "deposit",
@@ -2065,7 +2210,6 @@
         method: method === "bkash" ? "বিকাশ" : "নগদ",
         amount,
         trxId,
-        assignedCashierId: assignedCsh ? assignedCsh.id : "CSH-1",
         status: "pending",
         time: new Date().toLocaleTimeString("bn-BD")
       };
@@ -2075,23 +2219,20 @@
       document.getElementById("buyTrxIdInput").value = "";
       document.getElementById("step4DepositPanel").style.display = "none";
       renderAdminLists();
-      renderCashierBoard();
-      renderMasterDispatchList();
       syncFirebase("transactions/" + req.id, req);
-      alert(`ডিপোজিট রিকোয়েস্ট জমা হয়েছে (${assignedCsh ? assignedCsh.name : "ক্যাশিয়ার"} যাচাই করবেন)।`);
+      showCustomNotice("ডিপোজিট রিকোয়েস্ট জমা হয়েছে।");
     }
 
     function submitSellRequest() {
       const method = document.getElementById("sellMethodSelect").value;
       const amount = parseFloat(document.getElementById("sellAmountInput").value);
       const accountNo = document.getElementById("sellAccountNumber").value.trim();
-      if (isNaN(amount) || amount <= 0) { alert("সঠিক পরিমাণ দিন।"); return; }
-      if (state.userCoins < amount) { alert("আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!"); return; }
-      if (!accountNo || accountNo.length < 11) { alert("সঠিক বিকাশ বা নগদ নাম্বার দিন।"); return; }
+      if (isNaN(amount) || amount <= 0) { showCustomAlert("সঠিক পরিমাণ দিন।"); return; }
+      if (state.userCoins < amount) { showCustomAlert("আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!"); return; }
+      if (!accountNo || accountNo.length < 11) { showCustomAlert("সঠিক বিকাশ বা নগদ নাম্বার দিন।"); return; }
       state.userCoins = BackgroundCalculator.sub(state.userCoins, amount);
       syncActiveAccountCoinsToRecord();
       updateBalanceUI();
-      const assignedCsh = getAssignedCashierForCurrentUser();
       const req = {
         id: "SELL-" + Date.now(),
         type: "withdraw",
@@ -2100,7 +2241,6 @@
         method: method === "bkash" ? "বিকাশ" : "নগদ",
         amount,
         accountNo,
-        assignedCashierId: assignedCsh ? assignedCsh.id : "CSH-1",
         status: "pending",
         time: new Date().toLocaleTimeString("bn-BD")
       };
@@ -2109,10 +2249,8 @@
       document.getElementById("sellAccountNumber").value = "";
       document.getElementById("step4WithdrawPanel").style.display = "none";
       renderAdminLists();
-      renderCashierBoard();
-      renderMasterDispatchList();
       syncFirebase("transactions/" + req.id, req);
-      alert("উইথড্র রিকোয়েস্ট সাবমিট হয়েছে।");
+      showCustomNotice("উইথড্র রিকোয়েস্ট সাবমিট হয়েছে।");
     }
 
     // ৮. ম্যাচমেকিং ও গেম বোর্ড লজিক
@@ -2120,16 +2258,16 @@
       return state.registeredAccounts.find((a) => a.accountNo === state.accountNo) || null;
     }
 
-    function pickEligibleRobotPlayer(entryFee) {
+    function pickEligibleOpponentPlayer(entryFee) {
       const now = Date.now();
       const threeHoursMs = 3 * 60 * 60 * 1000;
       const usedIds = new Set(state.participants.filter((p) => p.isBot).map((p) => p.botId));
-      const candidates = PLAYER_POOL_1000.filter((pl) => {
+      const candidates = PLAYER_POOL_200.filter((pl) => {
         if (usedIds.has(pl.id)) return false;
         const lastUsed = state.robotHistory[pl.id] || 0;
         return now - lastUsed >= threeHoursMs;
       });
-      const pool = candidates.length ? candidates : PLAYER_POOL_1000.filter((pl) => !usedIds.has(pl.id));
+      const pool = candidates.length ? candidates : PLAYER_POOL_200.filter((pl) => !usedIds.has(pl.id));
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       const midPoint = (state.robotRangeMin + state.robotRangeMax) / 2;
       if (state.robotPoolBalance >= state.robotRangeMax - entryFee) chosen.nextShouldWin = false;
@@ -2144,7 +2282,7 @@
       if (!track) return;
       const sample = [];
       for (let i = 0; i < 20; i++) {
-        sample.push(PLAYER_POOL_1000[(i * 37 + Math.floor(Math.random() * 25)) % PLAYER_POOL_1000.length]);
+        sample.push(PLAYER_POOL_200[(i * 19 + Math.floor(Math.random() * 15)) % PLAYER_POOL_200.length]);
       }
       track.innerHTML = [...sample, ...sample]
         .map((g) => `<div class="fast-scroll-item"><img src="${g.avatar}" class="avatar-circle" style="width:26px;height:26px;" /><span>${g.name}</span></div>`)
@@ -2154,7 +2292,7 @@
     async function startMatchmaking() {
       if (state.roomStatus !== "idle") return;
       const curAcc = getCurrentAccountObj();
-      if (curAcc && curAcc.locked) { alert("আপনার অ্যাকাউন্ট লক করা আছে।"); return; }
+      if (curAcc && curAcc.locked) { await showCustomAlert("আপনার অ্যাকাউন্ট লক করা আছে।"); return; }
       ensureAudioCtx();
       const userTickMode = curAcc ? curAcc.tickMode : 0;
       const entryFee = state.gameMode === "free" ? 0 : state.selectedStake;
@@ -2194,10 +2332,10 @@
         if (state.searchSecondsLeft <= 0) {
           while (state.participants.length < state.playerCount) {
             const nextColor = activeCols[state.participants.length] || COLORS[state.participants.length];
-            const bot = pickEligibleRobotPlayer(entryFee);
+            const bot = pickEligibleOpponentPlayer(entryFee);
             if (state.gameMode === "paid" && entryFee > 0) {
               bot.walletBalance = BackgroundCalculator.sub(bot.walletBalance || 2000, entryFee);
-              saveCustomRobotOverride(bot);
+              saveCustomPlayerOverride(bot);
             }
             const botWillWin = userTickMode > 0 || state.gameMode === "free" ? false : bot.nextShouldWin;
             state.participants.push({
@@ -2273,9 +2411,10 @@
       startTurnCountdown();
     }
 
-    function forfeitMatch() {
+    async function forfeitMatch() {
       if (state.roomStatus !== "playing" || state.isAnimating) return;
-      if (!confirm("বেরিয়ে আসলে আপনার এন্ট্রি টাকা কাটা যাবে এবং প্রতিপক্ষের ওয়ালেটে জমা হবে। নিশ্চিত?")) return;
+      const ok = await showCustomConfirm("বেরিয়ে আসলে আপনার এন্ট্রি টাকা কাটা যাবে এবং প্রতিপক্ষের ওয়ালেটে জমা হবে। নিশ্চিত?");
+      if (!ok) return;
       clearInterval(state.turnTimerId);
       const winner = state.participants.find((p) => p.isBot) || state.participants[1];
       concludeMatchWithWinner(winner);
@@ -2283,7 +2422,6 @@
 
     function getCurrentPlayer() { return state.participants[state.turnIndex]; }
 
-    // ছক্কার অবস্থান যার পালা তার সামনে/পাশে অটোমেটিক সরানো
     function repositionDiceStageForCurrentPlayer() {
       const stage = document.getElementById("activeDiceStage");
       const diceFace = document.getElementById("diceFace");
@@ -2350,7 +2488,6 @@
       return Math.floor(Math.random() * 6) + 1;
     }
 
-    // ছক্কা মিনিমাম ৩ সেকেন্ড (3000ms) রোল করবে
     async function executeDiceRoll(player, isAutoTimeout = false) {
       if (state.roomStatus !== "playing" || state.hasRolled || state.isAnimating) return;
       state.isAnimating = true;
@@ -2433,7 +2570,6 @@
       return (START_INDEX[color] + relPos) % 52;
     }
 
-    // গুটি এক লাফে না গিয়ে আস্তে আস্তে প্রতিটা ঘরে স্টপ নেবে এবং 'টপ টপ' আওয়াজ হবে
     async function executeTokenMoveStepByStep(player, tokenIdx) {
       if (state.roomStatus !== "playing" || !state.hasRolled) return;
       const movable = getMovableTokens(player.color, state.dice);
@@ -2517,7 +2653,6 @@
           state.boardOwnerFund = BackgroundCalculator.add(state.boardOwnerFund, calc.ownerCut);
           const userWon = !winner.isBot && winner.uid === state.accountNo;
 
-          // অংশগ্রহণকারী সবার ওয়ালেটে ব্যালেন্স আপডেট
           if (userWon) {
             state.userCoins = BackgroundCalculator.add(state.userCoins, calc.winnerNet);
             state.userLossStreak = 0;
@@ -2527,7 +2662,7 @@
             state.robotPoolBalance = Math.min(state.robotRangeMax, BackgroundCalculator.add(state.robotPoolBalance, calc.winnerNet));
             if (winner.isBot && winner.botRef) {
               winner.botRef.walletBalance = BackgroundCalculator.add(winner.botRef.walletBalance || 0, calc.winnerNet);
-              saveCustomRobotOverride(winner.botRef);
+              saveCustomPlayerOverride(winner.botRef);
             }
           }
           syncActiveAccountCoinsToRecord();
@@ -2556,7 +2691,7 @@
       goToStep(4);
     }
 
-    // ৯. বোর্ড ও HUD রেন্ডারিং (সেন্টার হোমে গুটি দৃশ্যমান + ডাইনামিক ছক্কা অবস্থান)
+    // ৯. বোর্ড ও HUD রেন্ডারিং
     function updateTurnHud() {
       const hudEl = document.getElementById("playersHud");
       if (!state.participants.length) { hudEl.innerHTML = ""; return; }
@@ -2669,7 +2804,6 @@
             titleDiv.textContent = "HOME";
             center.appendChild(titleDiv);
 
-            // মাঝখানের ঘরে জমা হওয়া গুটিগুলো যেন উধাও না হয়ে দেখা যায়
             const chipsBox = document.createElement("div");
             chipsBox.className = "center-home-tokens";
             finishedHomeTokens.forEach((ft) => {
@@ -2703,348 +2837,20 @@
       return el;
     }
 
-    // ১০. মাস্টার অ্যাডমিন প্যানেল ও ৬ জন ক্যাশিয়ার সিস্টেম
+    // ১০. মাস্টার অ্যাডমিন প্যানেল
     function openMasterPanel() {
       document.getElementById("masterPanelModal").classList.add("show");
-      document.getElementById("adminTargetUser").value = state.userName || "কোনো ইউজার নেই";
+      document.getElementById("adminBkashNumberInput").value = state.merchantBkash;
+      document.getElementById("adminNagadNumberInput").value = state.merchantNagad;
+      previewAdminPhoneAccount();
       refreshAdminSessionUI();
       refreshAdminBanner();
       renderAdminSerialUsers();
       renderAdminLists();
-      renderSixCashiersAdminGrid();
-      renderMasterDispatchList();
     }
 
     function closeMasterPanel() {
       document.getElementById("masterPanelModal").classList.remove("show");
-    }
-
-    function toggleCashierAdminBox() {
-      const box = document.getElementById("cashierAdminSetupBox");
-      const show = box.style.display === "none";
-      box.style.display = show ? "block" : "none";
-      if (show) {
-        renderSixCashiersAdminGrid();
-        renderMasterDispatchList();
-      }
-    }
-
-    function renderSixCashiersAdminGrid() {
-      const grid = document.getElementById("sixCashiersSetupGrid");
-      if (!grid) return;
-      grid.innerHTML = state.cashiers
-        .map(
-          (c, idx) => `
-        <div class="cashier-card-item">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <img id="cshAdminImg_${c.id}" src="${c.avatar}" class="avatar-circle" alt="c" />
-            <div>
-              <strong style="font-size:0.84rem;">#${idx + 1} (${c.id})</strong><br/>
-              <span style="font-size:0.74rem; color:#34d399; font-weight:800;">ওয়ালেট: ৳ ${Number(c.wallet || 0).toFixed(2)}</span>
-            </div>
-          </div>
-          <label>ক্যাশিয়ার নাম</label>
-          <input type="text" id="cshNameInput_${c.id}" value="${c.name}" />
-          <label>নতুন ছবি সেট করুন</label>
-          <input type="file" accept="image/*" style="padding:4px; font-size:0.72rem;" onchange="handleCashierPhotoUpload(event, '${c.id}')" />
-          <div style="font-size:0.7rem; color:var(--muted);">বিকাশ: ${c.bkash} | নগদ: ${c.nagad}</div>
-          <button type="button" class="btn btn-gold" style="padding:6px; font-size:0.75rem;" onclick="saveCashierProfileByAdmin('${c.id}')">নাম ও তথ্য সেভ করুন</button>
-        </div>
-      `
-        )
-        .join("");
-    }
-
-    function handleCashierPhotoUpload(event, cashierId) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const csh = state.cashiers.find((c) => c.id === cashierId);
-      if (!csh) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        csh.avatar = e.target.result;
-        const img = document.getElementById(`cshAdminImg_${cashierId}`);
-        if (img) img.src = csh.avatar;
-        persistAllStateLocally();
-        syncFirebase(`cashiers/${cashierId}`, csh);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveCashierProfileByAdmin(cashierId) {
-      const csh = state.cashiers.find((c) => c.id === cashierId);
-      const nameInput = document.getElementById(`cshNameInput_${cashierId}`);
-      if (!csh || !nameInput) return;
-      const val = nameInput.value.trim();
-      if (!val) return;
-      csh.name = val;
-      persistAllStateLocally();
-      syncFirebase(`cashiers/${cashierId}`, csh);
-      renderStep4Lobby();
-      renderCashierBoard();
-      alert(`${csh.id} আপডেট হয়েছে: ${csh.name}`);
-    }
-
-    // মাস্টার অ্যাডমিন আলাদা আলাদা পার্সন/ক্যাশিয়ারকে ডিপোজিট/উইথড্র রিকোয়েস্ট ভাগ করে দেবেন
-    function renderMasterDispatchList() {
-      const el = document.getElementById("masterDispatchRequestsList");
-      if (!el) return;
-      const allReqs = [
-        ...state.buyRequests.map((r) => ({ ...r, reqKind: "ডিপোজিট" })),
-        ...state.sellRequests.map((r) => ({ ...r, reqKind: "উইথড্র" }))
-      ];
-      if (!allReqs.length) {
-        el.innerHTML = `<div class="tx-card">বণ্টন করার মতো কোনো ডিপোজিট বা উইথড্র রিকোয়েস্ট নেই।</div>`;
-        return;
-      }
-      el.innerHTML = allReqs
-        .map((r) => {
-          const opts = state.cashiers
-            .map((c) => `<option value="${c.id}" ${r.assignedCashierId === c.id ? "selected" : ""}>${c.name} (${c.id})</option>`)
-            .join("");
-          return `
-            <div class="tx-card">
-              <strong>[${r.reqKind}] ${r.user} — ${r.amount}৳</strong> (${r.method}) • স্ট্যাটাস: <b>${r.status}</b><br/>
-              <div style="display:flex; gap:6px; margin-top:6px; align-items:center;">
-                <select id="dispatchSelect_${r.id}" style="padding:5px; font-size:0.75rem;">${opts}</select>
-                <button type="button" class="btn btn-blue" style="padding:5px 9px; font-size:0.73rem;" onclick="assignRequestToCashier('${r.id}', '${r.reqKind}')">ভাগ করে দিন</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function assignRequestToCashier(reqId, reqKind) {
-      const sel = document.getElementById(`dispatchSelect_${reqId}`);
-      if (!sel) return;
-      const cshId = sel.value;
-      const targetReq =
-        reqKind === "ডিপোজিট"
-          ? state.buyRequests.find((r) => r.id === reqId)
-          : state.sellRequests.find((r) => r.id === reqId);
-      if (!targetReq) return;
-      targetReq.assignedCashierId = cshId;
-      persistAllStateLocally();
-      renderCashierBoard();
-      renderMasterDispatchList();
-      const cshObj = state.cashiers.find((c) => c.id === cshId);
-      alert(`রিকোয়েস্টটি ${cshObj ? cshObj.name : cshId}-এর কাছে ভাগ করে দেওয়া হয়েছে।`);
-    }
-
-    // ক্যাশিয়ার বোর্ড ওপেন/রেন্ডার (শুধু নাম্বার পরিবর্তন + ক্যাশিয়ার-টু-ক্যাশিয়ার ট্রান্সফার + ডিপোজিট/উইথড্র অ্যাপ্রুভ-রিজেক্ট)
-    function openCashierBoardModal() {
-      document.getElementById("cashierBoardModal").classList.add("show");
-      renderCashierBoard();
-    }
-
-    function closeCashierBoardModal() {
-      document.getElementById("cashierBoardModal").classList.remove("show");
-    }
-
-    function switchActiveCashier() {
-      const sel = document.getElementById("activeCashierSelector");
-      if (sel) {
-        state.activeCashierId = sel.value;
-        persistAllStateLocally();
-      }
-      renderCashierBoard();
-    }
-
-    function renderCashierBoard() {
-      const sel = document.getElementById("activeCashierSelector");
-      const curCsh = state.cashiers.find((c) => c.id === state.activeCashierId) || state.cashiers[0];
-      if (!curCsh) return;
-
-      if (sel) {
-        sel.innerHTML = state.cashiers
-          .map((c) => `<option value="${c.id}" ${c.id === curCsh.id ? "selected" : ""}>${c.name} (${c.id}) — ওয়ালেট: ৳${Number(c.wallet || 0)}</option>`)
-          .join("");
-      }
-
-      const sumEl = document.getElementById("cashierProfileSummary");
-      if (sumEl) {
-        sumEl.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px;">
-            <img src="${curCsh.avatar}" class="avatar-circle" style="width:44px;height:44px;" alt="c" />
-            <div>
-              <strong>${curCsh.name}</strong> (${curCsh.id})<br/>
-              <span style="color:#34d399; font-weight:900;">বর্তমান ওয়ালেট ব্যালেন্স: ৳ ${Number(curCsh.wallet || 0).toFixed(2)}</span><br/>
-              <span style="font-size:0.74rem; color:var(--muted);">বিকাশ: ${curCsh.bkash} | নগদ: ${curCsh.nagad}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      const bkInp = document.getElementById("cashierBkashEditInput");
-      const ngInp = document.getElementById("cashierNagadEditInput");
-      if (bkInp) bkInp.value = curCsh.bkash;
-      if (ngInp) ngInp.value = curCsh.nagad;
-
-      // ক্যাশিয়ার টু ক্যাশিয়ার টার্গেট ও ডিপোজিট/অ্যাপ্রুভ সোর্স (হাতে অংক লিখে নয়)
-      const targetSel = document.getElementById("cashierTransferTargetSelect");
-      if (targetSel) {
-        targetSel.innerHTML = state.cashiers
-          .filter((c) => c.id !== curCsh.id)
-          .map((c) => `<option value="${c.id}">${c.name} (${c.id})</option>`)
-          .join("");
-      }
-
-      const sourceSel = document.getElementById("cashierTransferFundSourceSelect");
-      if (sourceSel) {
-        const eligibleSources = [
-          ...state.buyRequests
-            .filter((r) => r.assignedCashierId === curCsh.id && r.status === "approved" && !r.transferredToCashier)
-            .map((r) => ({ id: r.id, label: `ডিপোজিট অ্যাপ্রুভ: ৳${r.amount} (${r.user})` })),
-          ...state.sellRequests
-            .filter((r) => r.assignedCashierId === curCsh.id && r.status === "approved" && !r.transferredToCashier)
-            .map((r) => ({ id: r.id, label: `উইথড্র অ্যাপ্রুভ: ৳${r.amount} (${r.user})` }))
-        ];
-        if (eligibleSources.length) {
-          sourceSel.innerHTML = eligibleSources.map((s) => `<option value="${s.id}">${s.label}</option>`).join("");
-        } else {
-          sourceSel.innerHTML = `<option value="">কোনো অ্যাপ্রুভড ডিপোজিট/উইথড্র সোর্স নেই</option>`;
-        }
-      }
-
-      // ইনকামিং ক্যাশিয়ার টু ক্যাশিয়ার ট্রান্সফার তালিকা
-      const incEl = document.getElementById("cashierIncomingTransfersList");
-      if (incEl) {
-        const incoming = state.cashierTransfers.filter((t) => t.toCashierId === curCsh.id);
-        incEl.innerHTML = incoming.length
-          ? incoming
-              .map((t) => {
-                const fromC = state.cashiers.find((c) => c.id === t.fromCashierId);
-                return `
-                  <div class="tx-card">
-                    <strong>${fromC ? fromC.name : t.fromCashierId} → ${curCsh.name}</strong><br/>
-                    পরিমাণ: <b>৳ ${t.amount}</b> (${t.sourceNote}) • স্ট্যাটাস: <b>${t.status}</b>
-                    ${
-                      t.status === "pending"
-                        ? `<div style="display:flex;gap:6px;margin-top:6px;">
-                            <button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="approveCashierTransfer('${t.id}')">অ্যাপ্রুভ করুন</button>
-                            <button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="rejectCashierTransfer('${t.id}')">বাতিল</button>
-                          </div>`
-                        : ""
-                    }
-                  </div>
-                `;
-              })
-              .join("")
-          : `<div class="tx-card">কোনো ক্যাশিয়ার-টু-ক্যাশিয়ার ট্রান্সফার রিকোয়েস্ট নেই।</div>`;
-      }
-
-      // এই ক্যাশিয়ারের অ্যাসাইনকৃত ডিপোজিট ও উইথড্র রিকোয়েস্ট
-      const reqEl = document.getElementById("cashierAssignedRequestsList");
-      if (reqEl) {
-        const myDep = state.buyRequests.filter((r) => r.assignedCashierId === curCsh.id).map((r) => ({ ...r, kind: "deposit" }));
-        const myWit = state.sellRequests.filter((r) => r.assignedCashierId === curCsh.id).map((r) => ({ ...r, kind: "withdraw" }));
-        const combined = [...myDep, ...myWit];
-        reqEl.innerHTML = combined.length
-          ? combined
-              .map((r) => `
-                <div class="tx-card">
-                  <strong>[${r.kind === "deposit" ? "ডিপোজিট" : "উইথড্র"}] ${r.user} — ${r.amount}৳</strong> (${r.method})<br/>
-                  ${r.kind === "deposit" ? `সেন্ডার: ${r.senderPhone} | TrxID: ${r.trxId}` : `প্রাপক নাম্বার: ${r.accountNo}`}<br/>
-                  স্ট্যাটাস: <b>${r.status}</b>
-                  ${
-                    r.status === "pending"
-                      ? `<div style="display:flex;gap:6px;margin-top:6px;">
-                          <button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="${r.kind === "deposit" ? `handleBuyAction('${r.id}','approved')` : `handleSellAction('${r.id}','approved')`}">অ্যাপ্রুভ</button>
-                          <button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="${r.kind === "deposit" ? `handleBuyAction('${r.id}','rejected')` : `handleSellAction('${r.id}','rejected')`}">বাতিল</button>
-                        </div>`
-                      : ""
-                  }
-                </div>
-              `)
-              .join("")
-          : `<div class="tx-card">আপনার জন্য কোনো ডিপোজিট বা উইথড্র রিকোয়েস্ট নেই।</div>`;
-      }
-    }
-
-    function saveCashierOwnNumbers() {
-      const curCsh = state.cashiers.find((c) => c.id === state.activeCashierId);
-      const bk = (document.getElementById("cashierBkashEditInput")?.value || "").trim();
-      const ng = (document.getElementById("cashierNagadEditInput")?.value || "").trim();
-      if (!curCsh || !bk || !ng) { alert("সঠিক বিকাশ ও নগদ নাম্বার দিন।"); return; }
-      curCsh.bkash = bk;
-      curCsh.nagad = ng;
-      persistAllStateLocally();
-      syncFirebase(`cashiers/${curCsh.id}`, curCsh);
-      updateDepositMerchantNumber();
-      renderCashierBoard();
-      renderSixCashiersAdminGrid();
-      alert(`${curCsh.name}-এর বিকাশ ও নগদ নাম্বার সেভ হয়েছে!`);
-    }
-
-    function sendCashierToCashierTransfer() {
-      const fromCsh = state.cashiers.find((c) => c.id === state.activeCashierId);
-      const toCshId = document.getElementById("cashierTransferTargetSelect")?.value;
-      const sourceId = document.getElementById("cashierTransferFundSourceSelect")?.value;
-      if (!fromCsh || !toCshId) { alert("প্রাপক ক্যাশিয়ার নির্বাচন করুন।"); return; }
-      if (!sourceId) { alert("হাতে অংক লেখা যাবে না! অ্যাপ্রুভড ডিপোজিট/উইথড্র সোর্স নির্বাচন করুন।"); return; }
-
-      const depObj = state.buyRequests.find((r) => r.id === sourceId);
-      const witObj = state.sellRequests.find((r) => r.id === sourceId);
-      const srcObj = depObj || witObj;
-      if (!srcObj) { alert("সোর্স পাওয়া যায়নি।"); return; }
-
-      // সাথে সাথে প্রেরকের অ্যাকাউন্ট থেকে টাকা মাইনাস হবে না; প্রাপক অ্যাপ্রুভ করলে তবেই মাইনাস ও জমা হবে
-      const tr = {
-        id: "CTR-" + Date.now(),
-        fromCashierId: fromCsh.id,
-        toCashierId: toCshId,
-        sourceId: srcObj.id,
-        sourceNote: depObj ? `ডিপোজিট #${srcObj.trxId}` : `উইথড্র #${srcObj.id}`,
-        amount: Number(srcObj.amount),
-        status: "pending",
-        time: new Date().toLocaleTimeString("bn-BD")
-      };
-      srcObj.transferredToCashier = true;
-      state.cashierTransfers.unshift(tr);
-      persistAllStateLocally();
-      syncFirebase(`cashier_transfers/${tr.id}`, tr);
-      renderCashierBoard();
-      alert("ট্রান্সফার রিকোয়েস্ট পাঠানো হয়েছে। প্রাপক ক্যাশিয়ার অ্যাপ্রুভ করলে প্রেরকের ব্যালেন্স থেকে কাটা হবে এবং প্রাপকের ওয়ালেটে জমা হবে।");
-    }
-
-    function approveCashierTransfer(trId) {
-      const tr = state.cashierTransfers.find((t) => t.id === trId);
-      if (!tr || tr.status !== "pending") return;
-      const senderCsh = state.cashiers.find((c) => c.id === tr.fromCashierId);
-      const receiverCsh = state.cashiers.find((c) => c.id === tr.toCashierId);
-      if (!senderCsh || !receiverCsh) return;
-
-      if (Number(senderCsh.wallet || 0) < Number(tr.amount)) {
-        alert("প্রেরক ক্যাশিয়ারের ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!");
-        return;
-      }
-
-      // এখন প্রেরকের কাছ থেকে মাইনাস এবং রিসিভারের ওয়ালেটে জমা
-      senderCsh.wallet = BackgroundCalculator.sub(senderCsh.wallet || 0, tr.amount);
-      receiverCsh.wallet = BackgroundCalculator.add(receiverCsh.wallet || 0, tr.amount);
-      tr.status = "approved";
-
-      persistAllStateLocally();
-      syncFirebase(`cashiers/${senderCsh.id}`, senderCsh);
-      syncFirebase(`cashiers/${receiverCsh.id}`, receiverCsh);
-      syncFirebase(`cashier_transfers/${tr.id}`, tr);
-      renderCashierBoard();
-      renderSixCashiersAdminGrid();
-      alert(`৳${tr.amount} ট্রান্সফার অ্যাপ্রুভ হয়েছে!`);
-    }
-
-    function rejectCashierTransfer(trId) {
-      const tr = state.cashierTransfers.find((t) => t.id === trId);
-      if (!tr || tr.status !== "pending") return;
-      tr.status = "rejected";
-      const depObj = state.buyRequests.find((r) => r.id === tr.sourceId);
-      const witObj = state.sellRequests.find((r) => r.id === tr.sourceId);
-      if (depObj) depObj.transferredToCashier = false;
-      if (witObj) witObj.transferredToCashier = false;
-      persistAllStateLocally();
-      syncFirebase(`cashier_transfers/${tr.id}`, tr);
-      renderCashierBoard();
     }
 
     function refreshAdminSessionUI() {
@@ -3067,10 +2873,11 @@
     async function verifyAdminAccess() {
       const typedPass = (document.getElementById("adminAuthPasswordInput").value || "").trim();
       const activePass = await ensureDefaultFirebasePassword();
-      if (typedPass !== activePass) { alert("ভুল অ্যাডমিন পাসওয়ার্ড!"); return; }
+      if (typedPass !== activePass) { await showCustomAlert("ভুল অ্যাডমিন পাসওয়ার্ড!"); return; }
       state.isAdminAuthenticated = true;
       document.getElementById("adminAuthPasswordInput").value = "";
       refreshAdminSessionUI();
+      showCustomNotice("অ্যাডমিন প্যানেল আনলক হয়েছে।");
     }
 
     function lockAdminSession() {
@@ -3083,11 +2890,11 @@
       const nw = document.getElementById("newFirebaseAdminPassInput").value.trim();
       const cf = document.getElementById("confirmFirebaseAdminPassInput").value.trim();
       const activePass = await ensureDefaultFirebasePassword();
-      if (cur !== activePass) { alert("বর্তমান পাসওয়ার্ড সঠিক নয়!"); return; }
-      if (nw.length < 4 || nw !== cf) { alert("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষর ও উভয় ঘরে মিলতে হবে।"); return; }
+      if (cur !== activePass) { await showCustomAlert("বর্তমান পাসওয়ার্ড সঠিক নয়!"); return; }
+      if (nw.length < 4 || nw !== cf) { await showCustomAlert("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষর ও উভয় ঘরে মিলতে হবে।"); return; }
       await fbPut("settings/admin_password", { value: nw, updatedAt: Date.now() });
       state.cachedAdminPass = nw;
-      alert("নতুন পাসওয়ার্ড সেট হয়েছে!");
+      showCustomNotice("নতুন পাসওয়ার্ড সেট হয়েছে!");
     }
 
     function refreshAdminBanner() {
@@ -3095,7 +2902,7 @@
       document.getElementById("bannerHolderCalcBreakdown").textContent = `মোট রেজিস্টার্ড সদস্য: ${state.registeredAccounts.length} জন`;
       document.getElementById("bannerBoard20Total").textContent = `৳ ${state.dailyBoard20Total.toFixed(2)}`;
       document.getElementById("bannerOwnerPnlDetail").textContent =
-        `আজকের কালেক্ট: ৳ ${state.dailyCashCollect.toFixed(2)} | আউট: ৳ ${state.dailyCashOut.toFixed(2)}`;
+        `কালেক্ট: ৳ ${state.dailyCashCollect.toFixed(2)} | আউট: ৳ ${state.dailyCashOut.toFixed(2)}`;
     }
 
     function applyHolderLedgerCalc(sign) {
@@ -3108,37 +2915,73 @@
       updateBalanceUI();
       refreshAdminBanner();
       document.getElementById("holderLedgerCalcInput").value = "";
+      showCustomNotice(sign > 0 ? `৳${val} যোগ করা হয়েছে।` : `৳${val} বিয়োগ করা হয়েছে।`);
     }
 
     function resetDailyOwnerFund() {
       state.boardOwnerFund = 0;
       state.dailyBoard20Total = 0;
       refreshAdminBanner();
+      showCustomNotice("বোর্ড ফান্ড 0.00 করা হয়েছে।");
     }
 
     function saveRobotLimits() {
       const minVal = parseFloat(document.getElementById("adminMinLimitInput").value);
       const maxVal = parseFloat(document.getElementById("adminMaxLimitInput").value);
+      const bk = (document.getElementById("adminBkashNumberInput")?.value || "").trim();
+      const ng = (document.getElementById("adminNagadNumberInput")?.value || "").trim();
       if (isNaN(minVal) || isNaN(maxVal) || maxVal <= minVal) return;
       state.robotRangeMin = minVal;
       state.robotRangeMax = maxVal;
-      syncFirebase("settings/robot_limits", { min: minVal, max: maxVal, poolBalance: state.robotPoolBalance });
-      alert("লিমিট সেভ হয়েছে!");
+      if (bk) state.merchantBkash = bk;
+      if (ng) state.merchantNagad = ng;
+      persistAllStateLocally();
+      updateDepositMerchantNumber();
+      updateQuickDepositNumber();
+      syncFirebase("settings/robot_limits", { min: minVal, max: maxVal, poolBalance: state.robotPoolBalance, bkash: state.merchantBkash, nagad: state.merchantNagad });
+      showCustomNotice("সেটিংস সেভ হয়েছে!");
     }
 
-    function adminAdjustCoins(sign) {
+    function previewAdminPhoneAccount() {
+      const phone = (document.getElementById("adminTargetPhoneInput")?.value || "").trim();
+      const infoEl = document.getElementById("adminPhoneMatchedInfo");
+      if (!infoEl) return;
+      if (!phone) { infoEl.textContent = ""; return; }
+      const acc = state.registeredAccounts.find((a) => a.phone === phone);
+      if (acc) {
+        infoEl.textContent = `পাওয়া গেছে: ${acc.name} (${acc.phone}) — বর্তমান ব্যালেন্স: ৳${Number(acc.coins || 0)}`;
+      } else {
+        infoEl.textContent = "এই ফোন নাম্বারের কোনো অ্যাকাউন্ট পাওয়া যায়নি।";
+      }
+    }
+
+    // ফোন নাম্বার দিয়ে নির্দিষ্ট অ্যাকাউন্টে কয়েন যোগ বা বিয়োগ ও নোটিফিকেশন
+    async function adminAdjustCoinsByPhone(sign) {
+      const phone = (document.getElementById("adminTargetPhoneInput")?.value || "").trim();
       const amt = parseFloat(document.getElementById("adminAdjustAmount").value);
-      if (isNaN(amt) || amt <= 0) return;
-      state.userCoins = sign > 0
-        ? BackgroundCalculator.add(state.userCoins, amt)
-        : Math.max(0, BackgroundCalculator.sub(state.userCoins, amt));
-      syncActiveAccountCoinsToRecord();
-      updateBalanceUI();
+      if (!phone) { await showCustomAlert("আগে ইউজারের ফোন নাম্বার লিখুন।"); return; }
+      if (isNaN(amt) || amt <= 0) { await showCustomAlert("সঠিক টাকার পরিমাণ দিন।"); return; }
+      const targetAcc = state.registeredAccounts.find((a) => a.phone === phone);
+      if (!targetAcc) { await showCustomAlert("এই ফোন নাম্বারের কোনো অ্যাকাউন্ট পাওয়া যায়নি!"); return; }
+
+      targetAcc.coins = sign > 0
+        ? BackgroundCalculator.add(targetAcc.coins || 0, amt)
+        : Math.max(0, BackgroundCalculator.sub(targetAcc.coins || 0, amt));
+
+      if (targetAcc.accountNo === state.accountNo) {
+        state.userCoins = targetAcc.coins;
+        updateBalanceUI();
+      }
+      persistAllStateLocally();
+      syncFirebase(`users/${targetAcc.accountNo}`, targetAcc);
       refreshAdminBanner();
       renderAdminSerialUsers();
+      previewAdminPhoneAccount();
+
+      const actionLabel = sign > 0 ? "প্লাস (যোগ) করা হয়েছে" : "মাইনাস (বিয়োগ) করা হয়েছে";
+      showCustomNotice(`${targetAcc.name} (${targetAcc.phone})-এর অ্যাকাউন্টে ৳${amt} ${actionLabel}! নতুন ব্যালেন্স: ৳${targetAcc.coins}`);
     }
 
-    // অ্যাডমিন প্যানেলে সবার নামের সামনে গোপনভাবে পাসওয়ার্ড দেখানোর ব্যবস্থা
     function renderAdminSerialUsers() {
       const el = document.getElementById("adminSerialUsersList");
       if (!state.registeredAccounts.length) {
@@ -3177,6 +3020,7 @@
       acc.locked = !acc.locked;
       persistAllStateLocally();
       renderAdminSerialUsers();
+      showCustomNotice(`${acc.name} অ্যাকাউন্ট ${acc.locked ? "লক" : "আনলক"} করা হয়েছে।`);
     }
 
     function setUserTickMode(accNo, mode) {
@@ -3185,20 +3029,22 @@
       acc.tickMode = acc.tickMode === mode ? 0 : mode;
       persistAllStateLocally();
       renderAdminSerialUsers();
+      showCustomNotice(`${acc.name}-এর টিক মোড আপডেট হয়েছে।`);
     }
 
-    function deleteRegisteredAccount(accNo) {
+    async function deleteRegisteredAccount(accNo) {
       const idx = state.registeredAccounts.findIndex((a) => a.accountNo === accNo);
       if (idx === -1) return;
-      if (!confirm("এই অ্যাকাউন্টটি ডিলিট করলে ওই ফোন নাম্বার দিয়ে আবার নতুন রেজিস্ট্রেশন করা যাবে। নিশ্চিত?")) return;
+      const ok = await showCustomConfirm("এই অ্যাকাউন্টটি ডিলিট করলে ওই ফোন নাম্বার দিয়ে আবার নতুন রেজিস্ট্রেশন করা যাবে। নিশ্চিত?");
+      if (!ok) return;
       state.registeredAccounts.splice(idx, 1);
       persistAllStateLocally();
       renderAdminSerialUsers();
       refreshAdminBanner();
+      showCustomNotice("অ্যাকাউন্ট ডিলিট করা হয়েছে।");
       if (state.accountNo === accNo) logoutCurrentAccount();
     }
 
-    // ডিপোজিট অ্যাপ্রুভ হলে অ্যাসাইনকৃত ক্যাশিয়ারের ওয়ালেটে টাকা জমা হবে ও ইউজারের ওয়ালেটে যোগ হবে
     function handleBuyAction(reqId, action) {
       const req = state.buyRequests.find((r) => r.id === reqId);
       if (!req || req.status !== "pending") return;
@@ -3213,11 +3059,6 @@
           }
           syncFirebase(`users/${targetAcc.accountNo}`, targetAcc);
         }
-        const csh = state.cashiers.find((c) => c.id === req.assignedCashierId) || state.cashiers[0];
-        if (csh) {
-          csh.wallet = BackgroundCalculator.add(csh.wallet || 0, req.amount);
-          syncFirebase(`cashiers/${csh.id}`, csh);
-        }
         state.dailyCashCollect = BackgroundCalculator.add(state.dailyCashCollect, req.amount);
         state.dailyCashCollectCount += 1;
       }
@@ -3225,23 +3066,15 @@
       renderAdminLists();
       renderAdminSerialUsers();
       refreshAdminBanner();
-      renderCashierBoard();
-      renderSixCashiersAdminGrid();
-      renderMasterDispatchList();
       syncFirebase("transactions/" + req.id, req);
+      showCustomNotice(action === "approved" ? "ডিপোজিট অ্যাপ্রুভ করা হয়েছে।" : "ডিপোজিট বাতিল করা হয়েছে।");
     }
 
-    // উইথড্র অ্যাপ্রুভ হলে ক্যাশিয়ার ওয়ালেট থেকে/লেজারে হিসাব হবে, আর বাতিল হলে অটোমেটিক ইউজারের ওয়ালেটে রিটার্ন যাবে
     function handleSellAction(reqId, action) {
       const req = state.sellRequests.find((r) => r.id === reqId);
       if (!req || req.status !== "pending") return;
       req.status = action;
       if (action === "approved") {
-        const csh = state.cashiers.find((c) => c.id === req.assignedCashierId) || state.cashiers[0];
-        if (csh) {
-          csh.wallet = BackgroundCalculator.add(csh.wallet || 0, req.amount);
-          syncFirebase(`cashiers/${csh.id}`, csh);
-        }
         state.dailyCashOut = BackgroundCalculator.add(state.dailyCashOut, req.amount);
         state.dailyCashOutCount += 1;
       } else {
@@ -3259,47 +3092,39 @@
       renderAdminLists();
       renderAdminSerialUsers();
       refreshAdminBanner();
-      renderCashierBoard();
-      renderSixCashiersAdminGrid();
-      renderMasterDispatchList();
       syncFirebase("transactions/" + req.id, req);
+      showCustomNotice(action === "approved" ? "উইথড্র অ্যাপ্রুভ করা হয়েছে।" : "উইথড্র বাতিল ও ব্যালেন্স রিটার্ন করা হয়েছে।");
     }
 
     function renderAdminLists() {
       document.getElementById("adminBuyRequestsList").innerHTML = state.buyRequests.length
         ? state.buyRequests
-            .map((r) => {
-              const csh = state.cashiers.find((c) => c.id === r.assignedCashierId);
-              return `
-                <div class="tx-card">
-                  <strong>${r.user} (${r.method}) — ${r.amount}৳</strong> [${csh ? csh.name : r.assignedCashierId}]<br/>
-                  সেন্ডার নাম্বার: <strong>${r.senderPhone || r.userPhone}</strong> | TrxID: <strong>${r.trxId}</strong> | ${r.status}
-                  ${r.status === "pending" ? `<div style="display:flex;gap:6px;margin-top:6px;"><button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="handleBuyAction('${r.id}','approved')">Approve</button><button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="handleBuyAction('${r.id}','rejected')">Reject</button></div>` : ""}
-                </div>
-              `;
-            })
+            .map((r) => `
+              <div class="tx-card">
+                <strong>${r.user} (${r.method}) — ${r.amount}৳</strong><br/>
+                সেন্ডার নাম্বার: <strong>${r.senderPhone || r.userPhone}</strong> | TrxID: <strong>${r.trxId}</strong> | ${r.status}
+                ${r.status === "pending" ? `<div style="display:flex;gap:6px;margin-top:6px;"><button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="handleBuyAction('${r.id}','approved')">Approve</button><button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="handleBuyAction('${r.id}','rejected')">Reject</button></div>` : ""}
+              </div>
+            `)
             .join("")
         : `<div class="tx-card">কোনো ডিপোজিট রিকোয়েস্ট নেই।</div>`;
 
       document.getElementById("adminSellRequestsList").innerHTML = state.sellRequests.length
         ? state.sellRequests
-            .map((r) => {
-              const csh = state.cashiers.find((c) => c.id === r.assignedCashierId);
-              return `
-                <div class="tx-card">
-                  <strong>${r.user} (${r.method}) — ${r.amount}৳</strong> [${csh ? csh.name : r.assignedCashierId}]<br/>
-                  নাম্বার: <strong>${r.accountNo}</strong> | ${r.status}
-                  ${r.status === "pending" ? `<div style="display:flex;gap:6px;margin-top:6px;"><button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="handleSellAction('${r.id}','approved')">Approve</button><button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="handleSellAction('${r.id}','rejected')">Reject</button></div>` : ""}
-                </div>
-              `;
-            })
+            .map((r) => `
+              <div class="tx-card">
+                <strong>${r.user} (${r.method}) — ${r.amount}৳</strong><br/>
+                নাম্বার: <strong>${r.accountNo}</strong> | ${r.status}
+                ${r.status === "pending" ? `<div style="display:flex;gap:6px;margin-top:6px;"><button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="handleSellAction('${r.id}','approved')">Approve</button><button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="handleSellAction('${r.id}','rejected')">Reject</button></div>` : ""}
+              </div>
+            `)
             .join("")
         : `<div class="tx-card">কোনো উইথড্র রিকোয়েস্ট নেই।</div>`;
     }
 
     // অ্যাপ ইনিশিয়ালাইজেশন
     ensureDefaultFirebasePassword();
-    loadCustomRobotsFromStorage();
+    loadCustomPlayersFromStorage();
     restoreAllStateLocally();
     renderBoard([]);
   </script>
