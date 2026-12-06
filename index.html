@@ -350,7 +350,6 @@
       gap: 8px;
       margin-top: 4px;
     }
-
     /* ============================================================
        হুবহু ছবির মতো লুডু বোর্ড ও ৪ কর্নার ডাইস পড স্টাইল
        ============================================================ */
@@ -370,6 +369,28 @@
       flex-direction: column;
       align-items: center;
       position: relative;
+    }
+    .dice-result-banner {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6, 14, 34, 0.85);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .dice-clear-badge {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #060913;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
     }
     .pods-row {
       width: 100%;
@@ -448,23 +469,23 @@
       margin-top: 2px;
     }
     .pod-dice-box {
-      width: 52px;
-      height: 52px;
-      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 2.5px solid #facc15;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.22);
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.18);
       position: relative;
     }
-    /* একক বাস্তবসম্মত ৩ডি ছক্কা গুটি */
+    /* স্পষ্ট ও ঝাপসামুক্ত ৩ডি ছক্কা গুটি */
     .single-dice-cube {
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
-      border: 2px solid #94a3b8;
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      border: 2.5px solid #0f172a;
       border-radius: 9px;
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45), inset 0 2px 2px #ffffff;
       display: grid;
@@ -474,37 +495,37 @@
       gap: 2px;
       cursor: pointer;
       user-select: none;
+      filter: none !important;
+      opacity: 1 !important;
       transition: transform 0.15s ease;
     }
     .single-dice-cube.can-roll {
       box-shadow: 0 0 14px #facc15, 0 4px 10px rgba(0,0,0,0.5);
-      border-color: #f59e0b;
+      border-color: #d97706;
       animation: diceReadyPulse 0.85s infinite alternate;
     }
     @keyframes diceReadyPulse {
       from { transform: scale(1); }
-      to { transform: scale(1.08); }
+      to { transform: scale(1.06); }
     }
     .single-dice-cube.rolling {
-      animation: diceSpinSmooth 0.22s linear infinite;
+      animation: diceFlipCrisp 0.24s steps(2, end) infinite;
       border-color: #ef4444;
     }
-    @keyframes diceSpinSmooth {
-      0% { transform: rotate(0deg) scale(1.12); }
-      25% { transform: rotate(90deg) scale(0.95); }
-      50% { transform: rotate(180deg) scale(1.14); }
-      75% { transform: rotate(270deg) scale(0.95); }
-      100% { transform: rotate(360deg) scale(1.12); }
+    @keyframes diceFlipCrisp {
+      0% { transform: scale(1.06) rotate(-4deg); }
+      50% { transform: scale(1.08) rotate(4deg); }
+      100% { transform: scale(1.06) rotate(-4deg); }
     }
     .dice-pip {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #334155, #020617);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
+      background: #0f172a;
+      box-shadow: none;
     }
     .dice-pip.pip-red {
-      background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
+      background: #dc2626;
     }
     /* ছবির মতো হলুদ তীর চিহ্ন (Pointer Arrow) */
     .turn-arrow-pointer {
@@ -528,7 +549,6 @@
       from { transform: translateY(-50%) translateX(0); }
       to { transform: translateY(-50%) translateX(4px); }
     }
-
     /* লুডু বোর্ড গ্রিড (হুবহু ছবি অনুযায়ী) */
     .ludo-board {
       width: 100%;
@@ -566,7 +586,6 @@
     .yard.green { background: #00a82d; }
     .yard.yellow { background: #ffdf00; }
     .yard.blue { background: #0088ff; }
-
     .yard-player-name {
       position: absolute;
       left: 0;
@@ -626,7 +645,6 @@
       justify-content: center;
       position: relative;
     }
-
     /* মাঝখানের ৪ ত্রিভুজ হোম (Center Home) */
     .center-home {
       position: relative;
@@ -679,7 +697,6 @@
     .home-finished-chip.green { background: #00a82d; }
     .home-finished-chip.yellow { background: #ffdf00; color: #0f172a; }
     .home-finished-chip.blue { background: #0088ff; }
-
     /* বোর্ডের স্টার ও রঙিন ঘর */
     .safe-star {
       background: #ffffff !important;
@@ -688,11 +705,10 @@
     .track-green, .home-green { background: #00a82d !important; }
     .track-yellow, .home-yellow { background: #ffdf00 !important; }
     .track-blue, .home-blue { background: #0088ff !important; }
-
     /* ছবির মতো ৩ডি লুডু পন (গুটি) */
     .token {
-      width: 86%;
-      height: 86%;
+      width: 88%;
+      height: 88%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -707,17 +723,17 @@
       filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
     }
     .token.movable {
-      z-index: 10;
+      z-index: 20;
+      cursor: pointer;
       animation: pawnHop 0.6s infinite alternate;
     }
     .token.movable svg {
-      filter: drop-shadow(0 0 5px #000000) drop-shadow(0 0 6px #fde047);
+      filter: drop-shadow(0 0 5px #000000) drop-shadow(0 0 8px #fde047);
     }
     @keyframes pawnHop {
-      from { transform: translateY(0) scale(1); }
-      to { transform: translateY(-4px) scale(1.22); }
+      from { transform: translateY(0) scale(1.04); }
+      to { transform: translateY(-4px) scale(1.24); }
     }
-
     .winner-overlay {
       display: none;
       width: 100%;
@@ -729,7 +745,6 @@
       text-align: center;
     }
     .winner-overlay.show { display: block; }
-
     .search-modal {
       display: none;
       position: fixed;
@@ -1081,7 +1096,6 @@
         <button type="button" class="btn btn-dark" onclick="togglePasswordChangeBox()">বাতিল</button>
       </div>
     </div>
-
     <!-- ১ম ইন্টারফেস: ওপেনিং, রেজিস্ট্রেশন ও লগইন -->
     <div id="step1AuthScreen" class="step-screen active">
       <div class="step1-header">
@@ -1126,7 +1140,6 @@
         আসসালামু আলাইকুম সদস্য বৃন্দ পছন্দ অনুযায়ী বাজি খেলতে পারবেন এবং ফ্রীও খেলতে পারবেন তাই আমাদের সাথে যোগদান করার জন্য উপরের নিয়ম অনুযায়ী রেজিস্ট্রেশন করুন এবং লগইন করুন তবে অবশ্যই আপনার পাসওয়ার্ড মনে রাখবেন পরবর্তী টাইমে লগইন করার জন্য আপনার জন্য শুভকামনা।
       </div>
     </div>
-
     <!-- ২য় ইন্টারফেস: বাজি ম্যাচ খেলুন / ফ্রি ট্রায়াল দিন -->
     <div id="step2ModeScreen" class="step-screen">
       <div class="step-nav-bar">
@@ -1186,7 +1199,6 @@
         </div>
       </div>
     </div>
-
     <!-- ৩য় ইন্টারফেস: দুজনে মিলে খেলুন / চারজন মিলে খেলুন -->
     <div id="step3PlayersScreen" class="step-screen">
       <div class="step-nav-bar">
@@ -1246,7 +1258,6 @@
         </div>
       </div>
     </div>
-
     <!-- ৪র্থ ইন্টারফেস: ব্যালেন্স + ২৫/৫০/১০০/২০০/৫০০ ব্যানার + ডিপোজিট ও উইথড্র -->
     <div id="step4LobbyScreen" class="step-screen">
       <div class="step-nav-bar">
@@ -1302,7 +1313,6 @@
         <button type="button" class="btn btn-green w-100" onclick="submitSellRequest()">উইথড্র সাবমিট করুন</button>
       </div>
     </div>
-
     <!-- ৫ম ইন্টারফেস: হুবহু ছবির মতো মেইন খেলার বোর্ড -->
     <div id="step5BoardScreen" class="step-screen">
       <div class="step-nav-bar">
@@ -1310,8 +1320,12 @@
         <div style="font-size:0.76rem; color:var(--gold-2); font-weight:800;" id="activeRoomIdLabel">রুম</div>
         <button type="button" class="master-dot-btn" title="মাস্টার প্যানেল" onclick="openMasterPanel()">.</button>
       </div>
-
       <div class="ludo-king-arena">
+        <!-- স্পষ্ট ছক্কা দান ও চাল নির্দেশক ব্যানার -->
+        <div class="dice-result-banner" id="diceStatusBanner">
+          <span id="diceTurnInfoText">টার্ন অপেক্ষমান...</span>
+          <span class="dice-clear-badge" id="diceClearValueBadge">দান: —</span>
+        </div>
         <!-- উপরের ২টি ডাইস পড (বামে লাল, ডানে সবুজ) -->
         <div class="pods-row top-row">
           <div class="player-pod pod-left" id="pod-red">
@@ -1321,7 +1335,6 @@
             </div>
             <div class="pod-dice-box" id="diceSlot-red"></div>
           </div>
-
           <div class="player-pod pod-right" id="pod-green">
             <div class="pod-pin-wrap">
               <div class="pod-pin"><div class="pod-pin-dot green"></div></div>
@@ -1330,10 +1343,8 @@
             <div class="pod-dice-box" id="diceSlot-green"></div>
           </div>
         </div>
-
         <!-- ১৫x১৫ লুডু বোর্ড -->
         <div class="ludo-board" id="ludoBoard"></div>
-
         <!-- নিচের ২টি ডাইস পড (বামে নীল, ডানে হলুদ) -->
         <div class="pods-row bottom-row">
           <div class="player-pod pod-left" id="pod-blue">
@@ -1343,7 +1354,6 @@
             </div>
             <div class="pod-dice-box" id="diceSlot-blue"></div>
           </div>
-
           <div class="player-pod pod-right" id="pod-yellow">
             <div class="pod-pin-wrap">
               <div class="pod-pin"><div class="pod-pin-dot yellow"></div></div>
@@ -1352,7 +1362,6 @@
             <div class="pod-dice-box" id="diceSlot-yellow"></div>
           </div>
         </div>
-
         <!-- বিজয়ী ঘোষণা ওভারলে -->
         <div class="winner-overlay" id="winnerOverlay">
           <h3 id="winnerHeading">🏆 বিজয়ী ঘোষণা!</h3>
@@ -1362,7 +1371,6 @@
       </div>
     </div>
   </div>
-
   <!-- ৪০ সেকেন্ড ম্যাচমেকিং সার্চিং মোডাল -->
   <div class="search-modal" id="searchModal">
     <div class="search-box">
@@ -1378,7 +1386,6 @@
       </button>
     </div>
   </div>
-
   <!-- মাস্টার অ্যাডমিন প্যানেল -->
   <div class="master-modal" id="masterPanelModal">
     <div class="master-container">
@@ -1425,10 +1432,14 @@
             </div>
           </div>
           <div class="ledger-box">
-            <div style="font-size:0.76rem; color:#34d399;">🎲 ২০% বোর্ড জমা ও লাভ</div>
+            <div style="font-size:0.76rem; color:#34d399;">🎲 ২০% বোর্ড জমা ও লাভ (আলাদা ফান্ড)</div>
             <div class="ledger-main-num" id="bannerBoard20Total">৳ 0.00</div>
-            <div class="ledger-sub-line" id="bannerOwnerPnlDetail">কালেক্ট: ৳ 0.00 | আউট: ৳ 0.00</div>
-            <button type="button" class="btn btn-dark w-100" style="padding:6px;" onclick="resetDailyOwnerFund()">🔄 ফান্ড 0.00 করুন</button>
+            <div class="ledger-sub-line" id="bannerOwnerPnlDetail">কালেক্ট: ৳ 0.00 | আউট: ৳ 0.00 | রোবট পুল: ৳ 12500.00</div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input type="number" id="ownerWithdrawAmountInput" placeholder="উইথড্র টাকা" min="1" />
+              <button type="button" class="btn btn-gold" onclick="withdrawOwnerCommissionFund()">উইথড্র নিন</button>
+            </div>
+            <button type="button" class="btn btn-dark w-100" style="padding:6px; margin-top:6px;" onclick="resetDailyOwnerFund()">🔄 ফান্ড 0.00 করুন</button>
           </div>
         </div>
       </div>
@@ -1492,7 +1503,6 @@
       </div>
     </div>
   </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     const firebaseConfig = {
@@ -1509,7 +1519,6 @@
   <script>
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const MIN_WITHDRAW_AMOUNT = 500;
-
     // কাস্টম ইন-অ্যাপ নোটিফিকেশন ও ডায়ালগ
     let toastTimeoutId = null;
     function showCustomNotice(message, durationMs = 2800) {
@@ -1557,7 +1566,6 @@
         };
       });
     }
-
     // ১. ব্যাকগ্রাউন্ড নির্ভুল ক্যালকুলেটর
     const BackgroundCalculator = {
       add(a, b) { return Math.round((Number(a || 0) + Number(b || 0)) * 100) / 100; },
@@ -1571,7 +1579,6 @@
         return { totalPool, ownerCut, winnerNet };
       }
     };
-
     // ২. FIREBASE REALTIME DATABASE CLIENT
     const FIREBASE_CONFIG = { databaseURL: "https://hasan-7192b-default-rtdb.firebaseio.com" };
     const fbLive = { enabled: true, baseUrl: FIREBASE_CONFIG.databaseURL };
@@ -1598,7 +1605,6 @@
       if (!fbLive.enabled) return;
       try { await fbPut(path, data); } catch (_) {}
     }
-
     // ৩. ২০০ খেলোয়াড় পুল
     const REAL_FIRST_NAMES = [
       "নুসরাত", "সুমাইয়া", "তাসনিম", "মেহজাবিন", "মাহিয়া", "ফাতেমা", "তাবাসসুম", "মীম",
@@ -1746,7 +1752,6 @@
       saveCustomPlayerOverride(pl);
       showCustomNotice(`#${pl.index} খেলোয়াড়ের নাম সেভ হয়েছে: ${newName}`);
     }
-
     // ৪. অডিও ইঞ্জিন
     const audioState = { enabled: true, volume: 1.0, ctx: null };
     function ensureAudioCtx() {
@@ -1794,7 +1799,6 @@
     function playWinFanfare() {
       [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => playTone(n, 0.25, "triangle", 1.0, idx * 0.12));
     }
-
     // ৫. বোর্ড ও গ্রাফিক্স হেল্পার (হুবহু ছবির মতো ৩ডি পন, তীর, স্টার ও ছক্কা ডট)
     const COLORS = ["red", "green", "yellow", "blue"];
     const COLOR_BN = { red: "লাল", green: "সবুজ", yellow: "হলুদ", blue: "নীল" };
@@ -1818,7 +1822,6 @@
       yellow: [[10,10],[10,13],[13,10],[13,13]],
       blue: [[10,1],[10,4],[13,1],[13,4]]
     };
-
     // ছবির মতো ৩ডি লুডু পন (গুটি) SVG জেনারেটর
     function getPawnSvgHtml(color) {
       const palettes = {
@@ -1847,7 +1850,6 @@
         </svg>
       `;
     }
-
     // ছবির মতো স্টার ও রঙিন অ্যারো SVG
     const BOARD_STAR_SVG = `
       <svg viewBox="0 0 32 32" width="84%" height="84%" xmlns="http://www.w3.org/2000/svg">
@@ -1863,7 +1865,6 @@
         </svg>
       `;
     }
-
     // ডাইস পিপ (ডট) প্যাটার্ন (১ থেকে ৬)
     const DICE_PIP_LAYOUT = {
       1: [4],
@@ -1897,50 +1898,67 @@
     function getTurnArrowSvg(pointLeft) {
       return `
         <svg class="turn-arrow-pointer" viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg"
-             style="${pointLeft ? "" : "transform: translateY(-50%) scaleX(-1);"}">
+             style="${pointLeft ? "" : "transform: translateY(-50%) scaleX(-1);"}" >
           <path d="M2 14 L15 2 V9 H30 V19 H15 V26 Z" fill="#facc15" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
         </svg>
       `;
     }
-
+    function updateDiceResultBanner(displayVal = null, isRolling = false) {
+      const turnTextEl = document.getElementById("diceTurnInfoText");
+      const badgeEl = document.getElementById("diceClearValueBadge");
+      if (!turnTextEl || !badgeEl) return;
+      const active = state.roomStatus === "playing" ? getCurrentPlayer() : null;
+      if (!active) {
+        turnTextEl.textContent = "টার্ন অপেক্ষমান...";
+        badgeEl.textContent = "দান: —";
+        return;
+      }
+      const colorLabel = COLOR_BN[active.color] || active.color;
+      if (isRolling) {
+        turnTextEl.textContent = `${active.name} (${colorLabel}) ছক্কা ঘোরাচ্ছেন...`;
+        badgeEl.textContent = `ঘুরছে: ${displayVal || ""}`;
+      } else if (state.hasRolled && state.dice) {
+        turnTextEl.textContent = active.isBot
+          ? `${active.name} (${colorLabel}) গুটি চালাচ্ছেন...`
+          : `${active.name} (${colorLabel}) — গুটিতে টাচ করে চাল দিন`;
+        badgeEl.textContent = `দান পড়েছে: ${state.dice}`;
+      } else {
+        turnTextEl.textContent = active.isBot
+          ? `${active.name} (${colorLabel}) এর টার্ন`
+          : `আপনার টার্ন (${colorLabel}) — ছক্কায় টাচ করুন`;
+        badgeEl.textContent = state.dice ? `শেষ দান: ${state.dice}` : "দান: ছক্কা মারুন";
+      }
+    }
     // ছক্কাটিকে শুধুমাত্র বর্তমান ইউজারের ডাইস বক্সে বসাবে (পুরো বোর্ডে ১টি ছক্কা)
     function updateSingleDicePlacement(displayVal = null, isRolling = false) {
       const active = state.roomStatus === "playing" ? getCurrentPlayer() : null;
       const activeColorsSet = new Set(state.participants.map((p) => p.color));
       const shownNumber = displayVal !== null ? displayVal : (state.dice || 2);
-
       COLORS.forEach((col) => {
         const podEl = document.getElementById(`pod-${col}`);
         const slotEl = document.getElementById(`diceSlot-${col}`);
         const timerEl = document.getElementById(`podTimer-${col}`);
         if (!podEl || !slotEl) return;
-
-        // পুরনো তীর মুছে ফেলা
         const oldArrow = podEl.querySelector(".turn-arrow-pointer");
         if (oldArrow) oldArrow.remove();
-
         const isSeatActive = activeColorsSet.has(col);
         podEl.classList.toggle("inactive-seat", !isSeatActive);
-
         const isCurrentTurn = active && active.color === col;
         podEl.classList.toggle("active-pod", Boolean(isCurrentTurn));
-
         if (timerEl) {
           timerEl.textContent = isCurrentTurn ? `${state.turnSecondsLeft}s` : "";
         }
-
         if (isCurrentTurn) {
           const canRoll = !active.isBot && !state.hasRolled && !state.isAnimating;
           slotEl.innerHTML = renderSingleDiceCubeHtml(shownNumber, canRoll, isRolling);
           const isRightPod = col === "green" || col === "yellow";
           podEl.insertAdjacentHTML("beforeend", getTurnArrowSvg(isRightPod));
         } else {
-          // অন্য সব ঘরের ডাইস বক্স খালি থাকবে (ছবির মতো)
           slotEl.innerHTML = "";
         }
       });
+      updateDiceResultBanner(displayVal, isRolling);
     }
-
     const state = {
       currentStep: 1,
       isAdminAuthenticated: false,
@@ -1990,7 +2008,6 @@
       turnTimerId: null,
       turnSecondsLeft: 15
     };
-
     function persistAllStateLocally() {
       try {
         localStorage.setItem("ludu_kote_accounts_v2", JSON.stringify(state.registeredAccounts));
@@ -2004,6 +2021,18 @@
           buyRequests: state.buyRequests,
           sellRequests: state.sellRequests
         }));
+        localStorage.setItem("ludu_kote_funds_v2", JSON.stringify({
+          dailyBoard20Total: state.dailyBoard20Total,
+          dailyBoard20Count: state.dailyBoard20Count,
+          dailyCashCollect: state.dailyCashCollect,
+          dailyCashCollectCount: state.dailyCashCollectCount,
+          dailyCashOut: state.dailyCashOut,
+          dailyCashOutCount: state.dailyCashOutCount,
+          boardOwnerFund: state.boardOwnerFund,
+          robotRangeMin: state.robotRangeMin,
+          robotRangeMax: state.robotRangeMax,
+          robotPoolBalance: state.robotPoolBalance
+        }));
       } catch (_) {}
     }
     function restoreAllStateLocally() {
@@ -2014,6 +2043,19 @@
           if (wData.merchantNagad) state.merchantNagad = wData.merchantNagad;
           if (Array.isArray(wData.buyRequests)) state.buyRequests = wData.buyRequests;
           if (Array.isArray(wData.sellRequests)) state.sellRequests = wData.sellRequests;
+        }
+        const fData = JSON.parse(localStorage.getItem("ludu_kote_funds_v2") || "null");
+        if (fData) {
+          if (typeof fData.dailyBoard20Total === "number") state.dailyBoard20Total = fData.dailyBoard20Total;
+          if (typeof fData.dailyBoard20Count === "number") state.dailyBoard20Count = fData.dailyBoard20Count;
+          if (typeof fData.dailyCashCollect === "number") state.dailyCashCollect = fData.dailyCashCollect;
+          if (typeof fData.dailyCashCollectCount === "number") state.dailyCashCollectCount = fData.dailyCashCollectCount;
+          if (typeof fData.dailyCashOut === "number") state.dailyCashOut = fData.dailyCashOut;
+          if (typeof fData.dailyCashOutCount === "number") state.dailyCashOutCount = fData.dailyCashOutCount;
+          if (typeof fData.boardOwnerFund === "number") state.boardOwnerFund = fData.boardOwnerFund;
+          if (typeof fData.robotRangeMin === "number") state.robotRangeMin = fData.robotRangeMin;
+          if (typeof fData.robotRangeMax === "number") state.robotRangeMax = fData.robotRangeMax;
+          if (typeof fData.robotPoolBalance === "number") state.robotPoolBalance = fData.robotPoolBalance;
         }
         const accs = JSON.parse(localStorage.getItem("ludu_kote_accounts_v2") || "[]");
         if (Array.isArray(accs)) state.registeredAccounts = accs;
@@ -2108,7 +2150,6 @@
         syncFirebase(`users/${acc.accountNo}`, acc);
       }
     }
-
     // টপ বার থেকে ডিপোজিট / উইথড্র পপআপ
     function quickOpenWalletModal(mode) {
       if (!state.isLoggedIn) {
@@ -2221,7 +2262,6 @@
       syncFirebase("transactions/" + req.id, req);
       showCustomNotice("উইথড্র রিকোয়েস্ট সাবমিট হয়েছে।");
     }
-
     // ইউজার পাসওয়ার্ড পরিবর্তন
     function togglePasswordChangeBox() {
       if (!state.isLoggedIn) {
@@ -2251,7 +2291,6 @@
       renderAdminSerialUsers();
       showCustomNotice("আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
     }
-
     // ৬. ধাপে ধাপে নেভিগেশন
     function goToStep(stepNum) {
       state.currentStep = stepNum;
@@ -2438,7 +2477,6 @@
       state.freeCoins = 1000;
       startMatchmaking();
     }
-
     // ৭. ডিপোজিট ও উইথড্র রিকোয়েস্ট
     function submitBuyRequest() {
       if (state.gameMode === "free") { showCustomAlert("ফ্রি ট্রায়াল মোডে ডিপোজিট করা যায় না।"); return; }
@@ -2507,8 +2545,7 @@
       syncFirebase("transactions/" + req.id, req);
       showCustomNotice("উইথড্র রিকোয়েস্ট সাবমিট হয়েছে।");
     }
-
-    // ৮. ম্যাচমেকিং ও গেম বোর্ড লজিক
+    // ৮. ম্যাচমেকিং ও গেম বোর্ড লজিক (১০,০০০-১৫,০০০ রোবট পুল + আলাদা ২০% মালিক ফান্ড)
     function getCurrentAccountObj() {
       return state.registeredAccounts.find((a) => a.accountNo === state.accountNo) || null;
     }
@@ -2523,10 +2560,20 @@
       });
       const pool = candidates.length ? candidates : PLAYER_POOL_200.filter((pl) => !usedIds.has(pl.id));
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-      const midPoint = (state.robotRangeMin + state.robotRangeMax) / 2;
-      if (state.robotPoolBalance >= state.robotRangeMax - entryFee) chosen.nextShouldWin = false;
-      else if (state.robotPoolBalance <= state.robotRangeMin + entryFee) chosen.nextShouldWin = true;
-      else if (state.robotPoolBalance > midPoint + (state.robotRangeMax - midPoint) * 0.65) chosen.nextShouldWin = false;
+      const minBound = Number(state.robotRangeMin || 10000);
+      const maxBound = Number(state.robotRangeMax || 15000);
+      const midPoint = (minBound + maxBound) / 2;
+      if (state.robotPoolBalance >= maxBound - entryFee) {
+        chosen.nextShouldWin = false;
+      } else if (state.robotPoolBalance <= minBound + entryFee) {
+        chosen.nextShouldWin = true;
+      } else if (state.robotPoolBalance > midPoint + (maxBound - midPoint) * 0.5) {
+        chosen.nextShouldWin = Math.random() < 0.25;
+      } else if (state.robotPoolBalance < midPoint - (midPoint - minBound) * 0.5) {
+        chosen.nextShouldWin = Math.random() < 0.75;
+      } else {
+        chosen.nextShouldWin = Math.random() < 0.5;
+      }
       state.robotHistory[chosen.id] = now;
       return chosen;
     }
@@ -2621,7 +2668,8 @@
         const calc = BackgroundCalculator.calcMatchPayout(state.selectedStake, state.playerCount);
         state.dailyBoard20Total = BackgroundCalculator.add(state.dailyBoard20Total, calc.ownerCut);
         state.boardOwnerFund = BackgroundCalculator.add(state.boardOwnerFund, calc.ownerCut);
-        state.robotPoolBalance = Math.min(state.robotRangeMax, BackgroundCalculator.add(state.robotPoolBalance, calc.winnerNet));
+        persistAllStateLocally();
+        refreshAdminBanner();
       }
       goToStep(4);
     }
@@ -2668,7 +2716,6 @@
       concludeMatchWithWinner(winner);
     }
     function getCurrentPlayer() { return state.participants[state.turnIndex]; }
-
     function onDiceFaceClick() {
       const current = getCurrentPlayer();
       if (!current || current.isBot || state.hasRolled || state.isAnimating || state.roomStatus !== "playing") return;
@@ -2694,11 +2741,17 @@
         updateTurnHud();
         if (state.turnSecondsLeft <= 0) {
           clearInterval(state.turnTimerId);
-          if (!state.hasRolled) executeDiceRoll(current, true);
-          else {
-            const movable = getMovableTokens(current.color, state.dice);
-            if (movable.length > 0) executeTokenMoveStepByStep(current, movable[0]);
-            else advanceToNextTurn();
+          const activeNow = getCurrentPlayer();
+          if (!state.hasRolled) {
+            executeDiceRoll(activeNow, true);
+          } else {
+            const movable = getMovableTokens(activeNow.color, state.dice);
+            if (movable.length > 0) {
+              const bestIdx = chooseBestTokenIndex(activeNow, movable, state.dice);
+              executeTokenMoveStepByStep(activeNow, bestIdx);
+            } else {
+              advanceToNextTurn();
+            }
           }
         }
       }, 1000);
@@ -2717,34 +2770,28 @@
       }
       return Math.floor(Math.random() * 6) + 1;
     }
-
-    // ছক্কা গুটিটি মিনিমাম ২ সেকেন্ড (২.২ সেকেন্ড) ঘুরবে তারপর চাল পড়বে
+    // ছক্কা গুটিটি ঘুরবে তারপর স্পষ্ট দান দেখাবে
     async function executeDiceRoll(player, isAutoTimeout = false) {
-      if (state.roomStatus !== "playing" || state.hasRolled || state.isAnimating) return;
+      if (!player || state.roomStatus !== "playing" || state.hasRolled || state.isAnimating) return;
       state.isAnimating = true;
       playDiceSound();
-
-      const rollDurationMs = 2200; // মিনিমাম ২ সেকেন্ড ঘূর্ণন
+      const rollDurationMs = 2000;
       const rollStart = Date.now();
       let tempFace = Math.floor(Math.random() * 6) + 1;
       updateSingleDicePlacement(tempFace, true);
-
       const spinInterval = setInterval(() => {
         tempFace = Math.floor(Math.random() * 6) + 1;
         updateSingleDicePlacement(tempFace, true);
         if (Date.now() - rollStart >= rollDurationMs) {
           clearInterval(spinInterval);
         }
-      }, 110);
-
-      await sleep(rollDurationMs + 50);
+      }, 120);
+      await sleep(rollDurationMs + 40);
       clearInterval(spinInterval);
-
       const val = computeSmartDice(player);
       state.dice = val;
       state.hasRolled = true;
       updateSingleDicePlacement(val, false);
-
       if (val === 6) {
         playSixSound();
         state.consecutiveSixes += 1;
@@ -2759,12 +2806,12 @@
       const movable = getMovableTokens(player.color, val);
       if (movable.length === 0) {
         state.isAnimating = false;
-        setTimeout(advanceToNextTurn, 550);
+        setTimeout(advanceToNextTurn, 600);
         return;
       }
       renderBoard(movable);
       if (player.isBot || isAutoTimeout) {
-        await sleep(420);
+        await sleep(450);
         const bestIdx = chooseBestTokenIndex(player, movable, val);
         await executeTokenMoveStepByStep(player, bestIdx);
       } else {
@@ -2772,7 +2819,6 @@
         updateSingleDicePlacement(val, false);
       }
     }
-
     function chooseBestTokenIndex(player, movable, diceVal) {
       for (const idx of movable) {
         const cur = state.tokens[player.color][idx];
@@ -2799,9 +2845,10 @@
       return (START_INDEX[color] + relPos) % 52;
     }
     async function executeTokenMoveStepByStep(player, tokenIdx) {
-      if (state.roomStatus !== "playing" || !state.hasRolled) return;
+      if (!player || state.roomStatus !== "playing" || !state.hasRolled || state.isAnimating) return;
       const movable = getMovableTokens(player.color, state.dice);
       if (!movable.includes(tokenIdx)) return;
+      clearInterval(state.turnTimerId);
       state.isAnimating = true;
       const startPos = state.tokens[player.color][tokenIdx];
       const finalPos = Math.min(56, startPos === -1 ? 0 : startPos + state.dice);
@@ -2809,13 +2856,13 @@
         state.tokens[player.color][tokenIdx] = 0;
         playTopTopStepSound();
         renderBoard([]);
-        await sleep(220);
+        await sleep(200);
       } else {
         for (let step = startPos + 1; step <= finalPos; step++) {
           state.tokens[player.color][tokenIdx] = step;
           playTopTopStepSound();
           renderBoard([]);
-          await sleep(220);
+          await sleep(200);
         }
       }
       let captured = false;
@@ -2866,23 +2913,37 @@
         state.payoutDone = true;
         if (state.gameMode === "paid" && state.matchPool > 0) {
           const calc = BackgroundCalculator.calcMatchPayout(state.selectedStake, state.playerCount);
+          // মালিকের ২০% কমিশন আলাদা ফান্ডে জমা হবে (রোবট পুলের সাথে মিশবে না)
           state.dailyBoard20Total = BackgroundCalculator.add(state.dailyBoard20Total, calc.ownerCut);
           state.dailyBoard20Count += 1;
           state.boardOwnerFund = BackgroundCalculator.add(state.boardOwnerFund, calc.ownerCut);
+
+          const minBound = Number(state.robotRangeMin || 10000);
+          const maxBound = Number(state.robotRangeMax || 15000);
           const userWon = !winner.isBot && winner.uid === state.accountNo;
           if (userWon) {
             state.userCoins = BackgroundCalculator.add(state.userCoins, calc.winnerNet);
             state.userLossStreak = 0;
-            state.robotPoolBalance = Math.max(state.robotRangeMin, BackgroundCalculator.sub(state.robotPoolBalance, calc.winnerNet * 0.35));
+            // ইউজার জিতলে রোবট পুল থেকে বিজয়ী অংশ সমন্বয় (১০,০০০ লিমিটের নিচে নামবে না)
+            state.robotPoolBalance = Math.max(minBound, BackgroundCalculator.sub(state.robotPoolBalance, calc.winnerNet));
           } else {
             state.userLossStreak += 1;
-            state.robotPoolBalance = Math.min(state.robotRangeMax, BackgroundCalculator.add(state.robotPoolBalance, calc.winnerNet));
+            // রোবট জিতলে রোবট পুলে সমন্বয় (১৫,০০০ লিমিটের ওপরে যাবে না)
+            state.robotPoolBalance = Math.min(maxBound, BackgroundCalculator.add(state.robotPoolBalance, calc.winnerNet));
             if (winner.isBot && winner.botRef) {
               winner.botRef.walletBalance = BackgroundCalculator.add(winner.botRef.walletBalance || 0, calc.winnerNet);
               saveCustomPlayerOverride(winner.botRef);
             }
           }
           syncActiveAccountCoinsToRecord();
+          persistAllStateLocally();
+          syncFirebase("funds/owner_and_robot_pool", {
+            boardOwnerFund: state.boardOwnerFund,
+            dailyBoard20Total: state.dailyBoard20Total,
+            robotPoolBalance: state.robotPoolBalance,
+            robotRangeMin: state.robotRangeMin,
+            robotRangeMax: state.robotRangeMax
+          });
           updateBalanceUI();
           refreshAdminBanner();
           document.getElementById("winnerHeading").textContent = `🏆 বিজয়ী: ${winner.name}!`;
@@ -2906,7 +2967,6 @@
       COLORS.forEach((c) => (state.tokens[c] = [-1, -1, -1, -1]));
       goToStep(4);
     }
-
     // ৯. বোর্ড ও ডাইস পড রেন্ডারিং
     function updateTurnHud() {
       updateSingleDicePlacement(null, false);
@@ -2921,7 +2981,6 @@
       const boardEl = document.getElementById("ludoBoard");
       if (!boardEl) return;
       boardEl.innerHTML = "";
-
       const cellMap = Array.from({ length: 15 }, () => Array.from({ length: 15 }, () => ({ className: "cell", html: "" })));
       [{ r0: 0, c0: 0, color: "red" }, { r0: 0, c0: 9, color: "green" }, { r0: 9, c0: 9, color: "yellow" }, { r0: 9, c0: 0, color: "blue" }].forEach(({ r0, c0, color }) => {
         for (let r = r0; r < r0 + 6; r++) for (let c = c0; c < c0 + 6; c++) cellMap[r][c].hidden = true;
@@ -2929,32 +2988,27 @@
       });
       for (let r = 6; r < 9; r++) for (let c = 6; c < 9; c++) cellMap[r][c].hidden = true;
       cellMap[6][6] = { isCenter: true };
-
       // সেফ স্টার (ছবির মতো সাদা ঘরে কালো বর্ডার স্টার)
       [9, 22, 35, 48].forEach((idx) => {
         const [r, c] = MAIN_TRACK[idx];
         cellMap[r][c].className += " safe-star";
         cellMap[r][c].html = BOARD_STAR_SVG;
       });
-
       // স্টার্টিং কালার ঘর
       cellMap[6][1].className += " track-red";
       cellMap[1][8].className += " track-green";
       cellMap[8][13].className += " track-yellow";
       cellMap[13][6].className += " track-blue";
-
       // হোম স্ট্রেচ রঙিন ঘর
       HOME_STRETCH.red.forEach(([r, c]) => (cellMap[r][c].className += " home-red"));
       HOME_STRETCH.green.forEach(([r, c]) => (cellMap[r][c].className += " home-green"));
       HOME_STRETCH.yellow.forEach(([r, c]) => (cellMap[r][c].className += " home-yellow"));
       HOME_STRETCH.blue.forEach(([r, c]) => (cellMap[r][c].className += " home-blue"));
-
       // ছবির মতো ৪টি দিকনির্দেশক তীর (Arrows)
       cellMap[7][0].html = getEntryArrowSvg("right", "#ef0000");
       cellMap[0][7].html = getEntryArrowSvg("down", "#00a82d");
       cellMap[7][14].html = getEntryArrowSvg("left", "#ffdf00");
       cellMap[14][7].html = getEntryArrowSvg("up", "#0088ff");
-
       const activeColors = state.participants.length ? state.participants.map((p) => p.color) : COLORS;
       const allTokens = [];
       const finishedHomeTokens = [];
@@ -2968,9 +3022,7 @@
           }
         });
       });
-
       const defaultYardLabels = { red: "Red", green: "Green", blue: "Blue", yellow: "Yellow" };
-
       for (let r = 0; r < 15; r++) {
         for (let c = 0; c < 15; c++) {
           const info = cellMap[r][c];
@@ -2980,14 +3032,11 @@
             yardDiv.className = `yard ${info.color}`;
             yardDiv.style.gridRow = `${r + 1} / span 6`;
             yardDiv.style.gridColumn = `${c + 1} / span 6`;
-
-            // ছবির মতো ইয়ার্ডের উপরে/নিচে প্লেয়ারের নাম
             const participant = state.participants.find((p) => p.color === info.color);
             const nameBanner = document.createElement("div");
             nameBanner.className = "yard-player-name";
             nameBanner.textContent = participant ? participant.name : defaultYardLabels[info.color];
             yardDiv.appendChild(nameBanner);
-
             const inner = document.createElement("div");
             inner.className = "yard-inner";
             YARD_SLOTS[info.color].forEach(([sr, sc], idx) => {
@@ -3030,24 +3079,36 @@
       }
       updateSingleDicePlacement(null, false);
     }
-
     function createTokenEl(tok, movableIndices) {
       const el = document.createElement("div");
       el.className = `token ${tok.color}`;
       el.innerHTML = getPawnSvgHtml(tok.color);
       const current = state.roomStatus === "playing" ? getCurrentPlayer() : null;
-      if (current && !current.isBot && !state.isAnimating && tok.color === current.color && state.hasRolled && movableIndices.includes(tok.idx)) {
+      const canMoveThis =
+        current &&
+        !current.isBot &&
+        !state.isAnimating &&
+        tok.color === current.color &&
+        state.hasRolled &&
+        movableIndices.includes(tok.idx);
+      if (canMoveThis) {
         el.classList.add("movable");
-        el.onclick = (e) => { e.stopPropagation(); executeTokenMoveStepByStep(current, tok.idx); };
+        const triggerMove = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          executeTokenMoveStepByStep(current, tok.idx);
+        };
+        el.onclick = triggerMove;
       }
       return el;
     }
-
     // ১০. মাস্টার অ্যাডমিন প্যানেল
     function openMasterPanel() {
       document.getElementById("masterPanelModal").classList.add("show");
       document.getElementById("adminBkashNumberInput").value = state.merchantBkash;
       document.getElementById("adminNagadNumberInput").value = state.merchantNagad;
+      document.getElementById("adminMinLimitInput").value = state.robotRangeMin;
+      document.getElementById("adminMaxLimitInput").value = state.robotRangeMax;
       previewAdminPhoneAccount();
       refreshAdminSessionUI();
       refreshAdminBanner();
@@ -3100,9 +3161,9 @@
     function refreshAdminBanner() {
       document.getElementById("bannerHolderTotalCash").textContent = `৳ ${Number(state.userCoins).toFixed(2)}`;
       document.getElementById("bannerHolderCalcBreakdown").textContent = `মোট রেজিস্টার্ড সদস্য: ${state.registeredAccounts.length} জন`;
-      document.getElementById("bannerBoard20Total").textContent = `৳ ${state.dailyBoard20Total.toFixed(2)}`;
+      document.getElementById("bannerBoard20Total").textContent = `৳ ${Number(state.boardOwnerFund).toFixed(2)}`;
       document.getElementById("bannerOwnerPnlDetail").textContent =
-        `কালেক্ট: ৳ ${state.dailyCashCollect.toFixed(2)} | আউট: ৳ ${state.dailyCashOut.toFixed(2)}`;
+        `কালেক্ট: ৳ ${Number(state.dailyCashCollect).toFixed(2)} | আউট: ৳ ${Number(state.dailyCashOut).toFixed(2)} | রোবট পুল: ৳ ${Number(state.robotPoolBalance).toFixed(2)}`;
     }
     function applyHolderLedgerCalc(sign) {
       const val = parseFloat(document.getElementById("holderLedgerCalcInput").value);
@@ -3116,9 +3177,39 @@
       document.getElementById("holderLedgerCalcInput").value = "";
       showCustomNotice(sign > 0 ? `৳${val} যোগ করা হয়েছে।` : `৳${val} বিয়োগ করা হয়েছে।`);
     }
+    // মালিকপক্ষের আলাদা ২০% কমিশন ফান্ড থেকে টাকা উঠিয়ে নেওয়ার লজিক
+    async function withdrawOwnerCommissionFund() {
+      const inp = document.getElementById("ownerWithdrawAmountInput");
+      const amt = parseFloat(inp?.value || "0");
+      if (isNaN(amt) || amt <= 0) {
+        await showCustomAlert("উইথড্র করার জন্য সঠিক টাকার পরিমাণ লিখুন।");
+        return;
+      }
+      if (amt > Number(state.boardOwnerFund || 0)) {
+        await showCustomAlert(`মালিক ফান্ডে পর্যাপ্ত ব্যালেন্স নেই! বর্তমান বোর্ড ফান্ড: ৳${Number(state.boardOwnerFund || 0).toFixed(2)}`);
+        return;
+      }
+      const ok = await showCustomConfirm(`মালিক ফান্ড থেকে ৳${amt} উঠিয়ে নিতে চান? উঠালে ফান্ড থেকে এই টাকা মাইনাস হবে।`);
+      if (!ok) return;
+      state.boardOwnerFund = BackgroundCalculator.sub(state.boardOwnerFund, amt);
+      state.dailyBoard20Total = state.boardOwnerFund;
+      state.dailyCashOut = BackgroundCalculator.add(state.dailyCashOut, amt);
+      state.dailyCashOutCount += 1;
+      if (inp) inp.value = "";
+      persistAllStateLocally();
+      syncFirebase("funds/owner_and_robot_pool", {
+        boardOwnerFund: state.boardOwnerFund,
+        dailyBoard20Total: state.dailyBoard20Total,
+        robotPoolBalance: state.robotPoolBalance,
+        dailyCashOut: state.dailyCashOut
+      });
+      refreshAdminBanner();
+      showCustomNotice(`মালিক ফান্ড থেকে ৳${amt} সফলভাবে উঠানো হয়েছে। অবশিষ্ট ফান্ড: ৳${state.boardOwnerFund.toFixed(2)}`);
+    }
     function resetDailyOwnerFund() {
       state.boardOwnerFund = 0;
       state.dailyBoard20Total = 0;
+      persistAllStateLocally();
       refreshAdminBanner();
       showCustomNotice("বোর্ড ফান্ড 0.00 করা হয়েছে।");
     }
@@ -3130,11 +3221,14 @@
       if (isNaN(minVal) || isNaN(maxVal) || maxVal <= minVal) return;
       state.robotRangeMin = minVal;
       state.robotRangeMax = maxVal;
+      if (state.robotPoolBalance < minVal) state.robotPoolBalance = minVal;
+      if (state.robotPoolBalance > maxVal) state.robotPoolBalance = maxVal;
       if (bk) state.merchantBkash = bk;
       if (ng) state.merchantNagad = ng;
       persistAllStateLocally();
       updateDepositMerchantNumber();
       updateQuickDepositNumber();
+      refreshAdminBanner();
       syncFirebase("settings/robot_limits", { min: minVal, max: maxVal, poolBalance: state.robotPoolBalance, bkash: state.merchantBkash, nagad: state.merchantNagad });
       showCustomNotice("সেটিংস সেভ হয়েছে!");
     }
@@ -3304,7 +3398,6 @@
             .join("")
         : `<div class="tx-card">কোনো উইথড্র রিকোয়েস্ট নেই।</div>`;
     }
-
     // অ্যাপ ইনিশিয়ালাইজেশন
     ensureDefaultFirebasePassword();
     loadCustomPlayersFromStorage();
